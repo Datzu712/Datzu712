@@ -4,9 +4,6 @@
 //
 // The workflow (.github/workflows/readme.yml) runs it on a schedule, so the
 // uptime and the GitHub numbers stay current. No dependencies: Node 20.11+.
-//
-// NOW=2026-07-01 renders them as they would be on that day: from December 1 to
-// January 6 they are dressed for Christmas.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -21,7 +18,7 @@ const now = process.env.NOW ? new Date(process.env.NOW) : new Date();
 const stats = await fetchStats(LOGIN);
 
 const first = fastfetch(stats, now);
-const second = projectList(now, heightOf(first)); // the README stacks them in this order
+const second = projectList(heightOf(first)); // the README stacks them in this order
 
 mkdirSync(assets, { recursive: true });
 writeFileSync(join(assets, "fastfetch.svg"), first);

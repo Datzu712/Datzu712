@@ -1,7 +1,7 @@
 <!-- The two cards are rendered by scripts/render.mjs and refreshed by
      .github/workflows/readme.yml: edit the script, not the SVGs.
      They share a paragraph, and align="top", to be stacked with nothing in
-     between: in December it snows from one into the other. -->
+     between: at Christmas it snows from one into the other. -->
 
 <p>
   <a href="https://juanes.meddyg.com">

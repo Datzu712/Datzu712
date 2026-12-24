@@ -1,5 +1,8 @@
 export const LOGIN = "Datzu712";
 
+/** Christmas on the cards, the snow and the lights on the tree: it stays until this is false */
+export const christmas = true;
+
 export const profile = {
     name: "Juan Esteban Sánchez",
     user: "juanes",

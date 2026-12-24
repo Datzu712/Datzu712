@@ -1,9 +1,8 @@
 // Card 2: `ls -l projects/`. One line per project: status, name, what it is,
 // and [open source] where the code is public.
-import { profile, projects } from "../content.mjs";
+import { christmas, profile, projects } from "../content.mjs";
 import { liveDot, liveDotCss, spinner, spinnerCss } from "../lib/glyphs.mjs";
 import { C, COLS, card, prompt, run } from "../lib/term.mjs";
-import { isChristmas, local } from "../lib/time.mjs";
 
 const NAME = 17; // column of the name
 const LINE = 35; // column of the description
@@ -39,12 +38,11 @@ const SIGNS = {
 
 /**
  * Renders the project list card, from `projects` in content.mjs.
- * @param {Date} now the moment it is rendered: at Christmas it snows
  * @param {number} after how tall the card over it is, in pixels: the snow goes
  *   on where that one ends
  * @returns {string} the card, as an SVG document
  */
-export function projectList(now, after) {
+export function projectList(after) {
     const out = [];
     const css = new Set(); // of the signs it draws, each once
     let row = 2; // under the prompt and a blank line
@@ -77,7 +75,7 @@ export function projectList(now, after) {
         body: out.join("\n"),
         label,
         css: [...css].join(""),
-        mounds: isChristmas(local(now)) ? MOUNDS : undefined,
+        mounds: christmas ? MOUNDS : undefined,
         gap: GAP,
         after,
     });

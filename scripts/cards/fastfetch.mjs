@@ -1,11 +1,11 @@
 // Card 1: `fastfetch`. The logo on the left, and on the right a panel of
 // `key: ........ value` rows in four blocks: about, Reads, GitHub, Contact.
-import { about, contact, profile, reads } from "../content.mjs";
+import { about, christmas, contact, profile, reads } from "../content.mjs";
 import { archLogo } from "../lib/arch-logo.mjs";
 import { EQUALIZER_COLS, barGraph, equalizer, equalizerCss, star, starCss, swatch } from "../lib/glyphs.mjs";
 import { shimmer } from "../lib/shimmer.mjs";
 import { C, COLS, card, rule, run, userAtHost, width } from "../lib/term.mjs";
-import { isChristmas, local, monthDay, plural, span } from "../lib/time.mjs";
+import { local, monthDay, plural, span } from "../lib/time.mjs";
 
 const LEFT = 42; // first column of the panel: the logo is 38 wide
 const RIGHT = COLS; // its right edge
@@ -173,13 +173,11 @@ function panel(out, startRow) {
 /**
  * Renders the fastfetch card.
  * @param {import("../github.mjs").Stats} stats the numbers in its GitHub block
- * @param {Date} now the moment it is rendered: the uptime is counted to it,
- *   and at Christmas the card is dressed for it
+ * @param {Date} now the moment it is rendered: the uptime is counted to it
  * @returns {string} the card, as an SVG document
  */
 export function fastfetch(stats, now) {
     const today = local(now);
-    const christmas = isChristmas(today);
     const out = [];
 
     const top = 2; // under the prompt and a blank line
