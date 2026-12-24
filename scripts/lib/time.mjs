@@ -48,3 +48,14 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
  * @returns {string}
  */
 export const monthDay = (day) => `${MONTHS[day.getUTCMonth()]} ${day.getUTCDate()}`;
+
+/**
+ * Whether the cards are dressed for Christmas: from December 1 to Three Kings'
+ * Day, January 6.
+ * @param {Date} day a day from `local()`
+ * @returns {boolean}
+ */
+export const isChristmas = (day) => {
+    const month = day.getUTCMonth();
+    return month === 11 || (month === 0 && day.getUTCDate() <= 6);
+};

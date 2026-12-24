@@ -4,6 +4,7 @@
 // logo (AsciiLogo.tsx in juanes.com) without its JavaScript: a README image
 // runs none, so what the site rolls dice for on every tick is decided here,
 // once, and written out as CSS animations on a loop.
+import { seeded } from "./random.mjs";
 import { run } from "./term.mjs";
 
 const GUST_S = 5; // one gust crosses the logo every this long, in seconds
@@ -28,22 +29,11 @@ const RAMP = "+os";
 // The dice are loaded: the same logo always shimmers the same way, so
 // rendering the card again does not change it.
 const SEED = 712;
-
-/**
- * A random number generator that gives the same numbers every time
- * (mulberry32).
- * @param {number} seed
- * @returns {() => number} the next number, from 0 up to 1
- */
-function seeded(seed) {
-    let a = seed;
-    return () => {
-        a = (a + 0x6d2b79f5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
+// Where nothing may move, a tree still has lights: one in five, about as many
+// as are on at any moment when it does.
+const STAY_ON = `
+    .swap:nth-of-type(5n) :first-child { opacity: 0; }
+    .swap:nth-of-type(5n) :last-child { opacity: 1; }`;
 
 /**
  * How hard the gust blows on a character: a wave that travels across the
@@ -81,13 +71,15 @@ function pace(every, hold) {
 /**
  * Draws an ASCII logo that shimmers. Each restless character is two, one on
  * top of the other in the same cell: itself, and the stand-in that fades in
- * over it and out again. Under prefers-reduced-motion it is the plain logo.
- * One per card: the classes are not scoped.
+ * over it and out again. Under prefers-reduced-motion it is the plain logo,
+ * or with lights, the logo with some of them on. One per card: the classes are
+ * not scoped.
  * @param {string[]} lines the logo, a string per row
  * @param {number} top the row of its first line
  * @param {string} fill its colour
- * @param {string} [glint] the stand-ins' colour: a lighter one makes every
- *   swap catch the light. Their halo is in `fill`.
+ * @param {string | string[]} [glint] the stand-ins' colour: a lighter one
+ *   makes every swap catch the light, with a halo in `fill`. Several are the
+ *   lights of a tree: the stand-ins share them out, each with a halo of its own.
  * @returns {{ body: string, css: string }} the logo's elements, and the CSS
  *   for the card's `<style>` that animates them
  */
@@ -96,7 +88,9 @@ export function shimmer(lines, top, fill, glint = fill) {
     const pick = (/** @type {ArrayLike<unknown>} */ list) => Math.floor(random() * list.length);
     const restless = new RegExp(`[${RAMP}]`, "g");
     const still = new RegExp(`[^ ${RAMP}]+`, "g");
+    const lights = Array.isArray(glint) ? glint : null;
     const out = [];
+    let swaps = 0;
 
     lines.forEach((line, i) => {
         const row = top + i;
@@ -118,18 +112,20 @@ export function shimmer(lines, top, fill, glint = fill) {
             out.push(
                 `<g class="swap e${every}h${pick(HOLD_S)}" style="--at:${short(at - cycle)}s">` +
                     run(col, row, home, fill) +
-                    run(col, row, standIn, glint) +
+                    run(col, row, standIn, lights ? lights[swaps % lights.length] : glint) +
                     "</g>",
             );
+            swaps += 1;
         }
     });
 
     // the halo: wide enough around one character that the blur is not cut
     if (GLOW_PX) {
-        out.unshift(
-            `<filter id="glint" x="-150%" y="-50%" width="400%" height="200%">` +
-                `<feDropShadow dx="0" dy="0" stdDeviation="${GLOW_PX}" flood-color="${fill}"/></filter>`,
-        );
+        const halo = lights
+            ? `<feGaussianBlur stdDeviation="${GLOW_PX}" result="halo"/>` +
+              `<feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>`
+            : `<feDropShadow dx="0" dy="0" stdDeviation="${GLOW_PX}" flood-color="${fill}"/>`;
+        out.unshift(`<filter id="glint" x="-150%" y="-50%" width="400%" height="200%">${halo}</filter>`);
     }
 
     const paces = EVERY.flatMap((_, every) => HOLD_S.map((_, hold) => pace(every, hold)));
@@ -138,7 +134,7 @@ export function shimmer(lines, top, fill, glint = fill) {
         css: `
   .swap :last-child { opacity: 0;${GLOW_PX ? " filter: url(#glint);" : ""} }${paces.join("")}
   @media (prefers-reduced-motion: reduce) {
-    .swap :first-child, .swap :last-child { animation: none; }
+    .swap :first-child, .swap :last-child { animation: none; }${lights ? STAY_ON : ""}
   }`,
     };
 }

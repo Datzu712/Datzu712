@@ -3,12 +3,29 @@
 import { profile, projects } from "../content.mjs";
 import { liveDot, liveDotCss, spinner, spinnerCss } from "../lib/glyphs.mjs";
 import { C, COLS, card, prompt, run } from "../lib/term.mjs";
+import { isChristmas, local } from "../lib/time.mjs";
 
 const NAME = 17; // column of the name
 const LINE = 35; // column of the description
 // It is typed once the fastfetch card above it has printed, so the two read
 // as one session: seconds before the first key.
 const WAIT_S = 3;
+// The README stacks the two images with nothing in between, so that snow can
+// fall from one into the other. The space that sets the cards apart is here.
+const GAP = 24;
+
+/**
+ * Where the snow piles up on this card, at Christmas.
+ * @type {import("../lib/snow.mjs").Mound[]}
+ */
+const MOUNDS = [
+    { at: 60, spread: 50, height: 14 },
+    { at: 299, spread: 15, height: 7 },
+    { at: 359, spread: 13, height: 4 },
+    { at: 628, spread: 96, height: 27 },
+    { at: 718, spread: 60, height: 10 },
+    { at: 957, spread: 36, height: 17 },
+];
 
 /**
  * The statuses that say something is happening right now carry a sign that
@@ -22,9 +39,12 @@ const SIGNS = {
 
 /**
  * Renders the project list card, from `projects` in content.mjs.
+ * @param {Date} now the moment it is rendered: at Christmas it snows
+ * @param {number} after how tall the card over it is, in pixels: the snow goes
+ *   on where that one ends
  * @returns {string} the card, as an SVG document
  */
-export function projectList() {
+export function projectList(now, after) {
     const out = [];
     const css = new Set(); // of the signs it draws, each once
     let row = 2; // under the prompt and a blank line
@@ -57,5 +77,8 @@ export function projectList() {
         body: out.join("\n"),
         label,
         css: [...css].join(""),
+        mounds: isChristmas(local(now)) ? MOUNDS : undefined,
+        gap: GAP,
+        after,
     });
 }

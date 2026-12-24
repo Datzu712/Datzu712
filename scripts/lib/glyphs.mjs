@@ -153,3 +153,37 @@ export const spinnerCss = `
   @media (prefers-reduced-motion: reduce) {
     .spin circle { animation: none; }
   }`;
+
+const STAR_R = 8.5; // from its middle to a tip: a letter and a half tall
+const STAR_IN = 3.7; // from its middle to an inner corner
+const HALO_R = 22;
+
+/**
+ * A star with a halo that breathes: the top of a Christmas tree. It is bigger
+ * than a cell: leave the ones around it empty. One per card: its halo has an id.
+ * @param {number} col the column its middle is over: 4.5 is the middle of the fifth
+ * @param {number} row
+ * @param {string} fill its colour
+ * @param {string} halo the colour of its light
+ * @returns {string} a `<g>` element; it needs `starCss`
+ */
+export function star(col, row, fill, halo) {
+    // ten corners, a tip and an inner one in turns, clockwise from the top
+    const corners = Array.from({ length: 10 }, (_, i) => {
+        const r = i % 2 ? STAR_IN : STAR_R;
+        const angle = (i * Math.PI) / 5;
+        return `${short(Math.sin(angle) * r)} ${short(-Math.cos(angle) * r)}`;
+    });
+    return [
+        `<g transform="translate(${colX(col)} ${rowY(row) - DOT_UP})">`,
+        `<radialGradient id="halo"><stop stop-color="${halo}" stop-opacity="0.6"/><stop offset="1" stop-color="${halo}" stop-opacity="0"/></radialGradient>`,
+        `<circle class="halo" r="${HALO_R}" fill="url(#halo)"/><path d="M${corners.join("L")}Z" fill="${fill}"/></g>`,
+    ].join("");
+}
+
+export const starCss = `
+  .halo { animation: halo 3.4s ease-in-out infinite; }
+  @keyframes halo { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .halo { animation: none; }
+  }`;

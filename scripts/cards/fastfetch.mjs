@@ -2,10 +2,10 @@
 // `key: ........ value` rows in four blocks: about, Reads, GitHub, Contact.
 import { about, contact, profile, reads } from "../content.mjs";
 import { archLogo } from "../lib/arch-logo.mjs";
-import { EQUALIZER_COLS, barGraph, equalizer, equalizerCss, swatch } from "../lib/glyphs.mjs";
+import { EQUALIZER_COLS, barGraph, equalizer, equalizerCss, star, starCss, swatch } from "../lib/glyphs.mjs";
 import { shimmer } from "../lib/shimmer.mjs";
 import { C, COLS, card, rule, run, userAtHost, width } from "../lib/term.mjs";
-import { local, monthDay, plural, span } from "../lib/time.mjs";
+import { isChristmas, local, monthDay, plural, span } from "../lib/time.mjs";
 
 const LEFT = 42; // first column of the panel: the logo is 38 wide
 const RIGHT = COLS; // its right edge
@@ -15,6 +15,23 @@ const SWATCH_COLS = 3; // how wide one colour of the palette is
 // The colours fastfetch ends with: here the card's own, darkest to lightest
 // and then the ones that mean something, not a terminal's sixteen.
 const PALETTE = [C.border, C.dots, C.muted, C.body, C.text, C.accent, C.glint, C.green];
+
+// At Christmas the logo is the tree: it has the shape already, so all it needs
+// is its lights, which take the place of the glint, and a star on top.
+const LIGHTS = ["#ff5a4f", C.green, C.glint];
+const TIP = 19.5; // the column the tip of the logo is over
+/**
+ * Where the snow piles up on this card, then.
+ * @type {import("../lib/snow.mjs").Mound[]}
+ */
+const MOUNDS = [
+    { at: 110, spread: 120, height: 30 },
+    { at: 200, spread: 60, height: 6 },
+    { at: 508, spread: 14, height: 6 },
+    { at: 583, spread: 16, height: 8 },
+    { at: 832, spread: 74, height: 33 },
+    { at: 947, spread: 40, height: 9 },
+];
 
 /**
  * `key: ......`, the dots stopping a space short of where the value starts.
@@ -156,11 +173,13 @@ function panel(out, startRow) {
 /**
  * Renders the fastfetch card.
  * @param {import("../github.mjs").Stats} stats the numbers in its GitHub block
- * @param {Date} now the moment it is rendered: the uptime is counted to it
+ * @param {Date} now the moment it is rendered: the uptime is counted to it,
+ *   and at Christmas the card is dressed for it
  * @returns {string} the card, as an SVG document
  */
 export function fastfetch(stats, now) {
     const today = local(now);
+    const christmas = isChristmas(today);
     const out = [];
 
     const top = 2; // under the prompt and a blank line
@@ -203,8 +222,9 @@ export function fastfetch(stats, now) {
 
     // the logo, centred against the panel, shimmering as it does on the site
     const logoTop = top + Math.max(0, Math.round((rows - top - archLogo.length) / 2));
-    const logo = shimmer(archLogo, logoTop, C.accent, C.glint);
+    const logo = shimmer(archLogo, logoTop, C.accent, christmas ? LIGHTS : C.glint);
     out.push(logo.body);
+    if (christmas) out.push(star(TIP, logoTop - 1, C.glint, C.accent));
 
     const written = [...about, ...reads, ...contact].filter(([, value]) => typeof value === "string");
     const label = `fastfetch for ${profile.name}. ` + written.map(([key, value]) => `${key}: ${value}`).join(". ");
@@ -215,6 +235,7 @@ export function fastfetch(stats, now) {
         rows,
         body: out.join("\n"),
         label,
-        css: info.css + logo.css,
+        css: info.css + logo.css + (christmas ? starCss : ""),
+        mounds: christmas ? MOUNDS : undefined,
     });
 }

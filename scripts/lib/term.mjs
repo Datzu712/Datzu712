@@ -3,6 +3,7 @@
 //
 // Everything sits on a monospace grid, and every run of text carries a
 // textLength, so the columns line up whatever monospace font the visitor has.
+import { HEADROOM, snowOn } from "./snow.mjs";
 
 /**
  * Whose prompt it is: `user@host`.
@@ -94,6 +95,35 @@ export function run(col, row, str, fill, { end = false, cls } = {}) {
     return `<text x="${colX(col)}" y="${rowY(row)}" fill="${fill}" textLength="${length}"${anchor}${className}>${esc(str)}</text>`;
 }
 
+/** what `run` draws: its x, y, fill and textLength, and whether x is where it ends */
+const RUN = /<text x="([\d.]+)" y="([\d.]+)" fill="([^"]+)" textLength="([\d.]+)"( text-anchor="end")?/g;
+
+/**
+ * The cells that hold a character, painted over in the card's own colour. A
+ * cell of a terminal holds one thing, so what falls behind the text goes by
+ * unseen there and never gets between the words, nor so close to one that it
+ * reads as part of it. The dots of a row are not worth hiding it for.
+ * @param {string} drawn elements, the ones from `run` among them
+ * @param {number} rows how many lines tall the card is
+ * @returns {string} a `<path>` element, to draw right under the text
+ */
+function cellsBehind(drawn, rows) {
+    const screen = Array.from({ length: rows }, () => Array(COLS).fill(" "));
+    for (const [, x, y, fill, length, end] of drawn.matchAll(RUN)) {
+        if (fill === C.dots) continue;
+        const cols = Math.round(Number(length) / CHAR_W);
+        const from = Math.round((Number(x) - PAD) / CHAR_W) - (end ? cols : 0);
+        screen[(Number(y) - rowY(0)) / LINE_H].fill("#", from, from + cols);
+    }
+    const boxes = screen.flatMap((line, row) =>
+        [...line.join("").matchAll(/#+/g)].map(({ 0: cells, index }) => {
+            const w = +((cells.length + 1) * CHAR_W).toFixed(1); // half a cell more on each side
+            return `M${colX(index - 0.5)} ${PAD + row * LINE_H}h${w}v${LINE_H}h-${w}z`;
+        }),
+    );
+    return `<path d="${boxes.join("")}" fill="${C.bg}"/>`;
+}
+
 /**
  * A horizontal rule, mid-line.
  * @param {number} from the column it starts at
@@ -165,14 +195,16 @@ export function prompt(who, row, command, { cursor = false, comment } = {}) {
  * @param {number} keys how many characters are typed
  * @param {number} rows how many lines tall the card is
  * @param {number} wait seconds before the first key
- * @returns {{ body: string, css: string }} the covers and the cursor, to draw
- *   over everything else, and the CSS that moves them
+ * @returns {{ body: string, css: string, done: number }} the covers and the
+ *   cursor, to draw over everything else, the CSS that moves them, and how many
+ *   seconds pass until the whole card is there
  */
 function entrance(from, keys, rows, wait) {
     const sec = (n) => `${+n.toFixed(2)}s`;
     const typing = Math.min(keys * KEY_S, TYPING_MAX_S);
     const enter = wait + typing + ENTER_S; // when the command runs
     const lines = rows - 1; // every line under the command
+    const printing = lines * LINE_S;
 
     const typedW = +(keys * CHAR_W).toFixed(1);
     const typedEnd = +(colX(from) + typedW).toFixed(1);
@@ -193,11 +225,12 @@ function entrance(from, keys, rows, wait) {
   .caret { opacity: 0; animation: caret-on ${sec(enter)} steps(1), caret-go ${sec(typing)} steps(${keys}) ${sec(wait)} both; }
   @keyframes caret-on { from, to { opacity: 1; } }
   @keyframes caret-go { to { transform: translateX(${typedW}px); } }
-  .printing { transform: scaleY(0); transform-origin: 0 ${bottom}px; animation: printing ${sec(lines * LINE_S)} steps(${lines}) ${sec(enter)} backwards; }
+  .printing { transform: scaleY(0); transform-origin: 0 ${bottom}px; animation: printing ${sec(printing)} steps(${lines}) ${sec(enter)} backwards; }
   @keyframes printing { from { transform: scaleY(1); } }
   @media (prefers-reduced-motion: reduce) {
     .typing, .caret, .printing { animation: none; }
   }`,
+        done: enter + printing,
     };
 }
 
@@ -215,25 +248,44 @@ function entrance(from, keys, rows, wait) {
  * @param {string} card.label what a screen reader gets instead of the drawing
  * @param {string} [card.css] whatever the card animates beyond its entrance
  *   and the cursor; it must hold still under prefers-reduced-motion on its own
+ * @param {import("./snow.mjs").Mound[]} [card.mounds] what the snow piles up
+ *   into on top of it: with them it snows once the card has printed, without
+ *   them there is no snow at all
+ * @param {number} [card.gap] room to leave over it, in pixels
+ * @param {number} [card.after] how tall the image it is stacked under is, in
+ *   pixels: the snow that leaves that one goes on falling here
  * @returns {string} the whole `<svg>` document
  */
-export function card({ who, command, comment, wait = WAIT_S, rows, body, label, css = "" }) {
+export function card({ who, command, comment, wait = WAIT_S, rows, body, label, css = "", mounds, gap = 0, after = 0 }) {
     const height = PAD * 2 + rows * LINE_H;
     const keys = width(command) + (comment ? width(`  # ${comment}`) : 0);
     const enters = entrance(typedFrom(who), keys, rows, wait);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}" role="img" aria-label="${esc(label)}" font-family="${FONT}" font-size="${FONT_SIZE}">
+    const text = `${prompt(who, 0, command, { comment })}\n${body}`;
+    const above = gap + (mounds ? HEADROOM : 0);
+    const snow = mounds && snowOn({ width: WIDTH, height, above, after, mounds, from: enters.done });
+    // with snow, the text goes in a group of its own: the CSS of what a card
+    // draws may count siblings, and the snow is not one of them
+    const layers = snow
+        ? [snow.behind, cellsBehind(text, rows), `<g>\n${text}\n</g>`, enters.body, snow.over]
+        : [text, enters.body];
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-above} ${WIDTH} ${height + above}" width="${WIDTH}" height="${height + above}" role="img" aria-label="${esc(label)}" font-family="${FONT}" font-size="${FONT_SIZE}">
 <style>
   text { white-space: pre; }
   .blink { animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .blink { animation: none; }
-  }${enters.css}${css}
+  }${enters.css}${css}${snow?.css ?? ""}
 </style>
 <rect x="0.75" y="0.75" width="${WIDTH - 1.5}" height="${height - 1.5}" rx="10" fill="${C.bg}" stroke="${C.border}" stroke-width="1.5"/>
-${prompt(who, 0, command, { comment })}
-${body}
-${enters.body}
+${layers.join("\n")}
 </svg>
 `;
 }
+
+/**
+ * How tall a card is, the room over it included.
+ * @param {string} svg from `card`
+ * @returns {number} in pixels
+ */
+export const heightOf = (svg) => Number(svg.match(/ height="(\d+)"/)[1]);
