@@ -33,7 +33,8 @@ const BASELINE = 15; // from a line's top down to where its text sits
 const PAD = 28;
 /** how many characters fit across a card */
 export const COLS = 98;
-const WIDTH = Math.round(COLS * CHAR_W + PAD * 2);
+/** and across the narrow one, for phones: the fewer there are, the bigger they look */
+export const NARROW_COLS = 40;
 
 // --- knobs: the entrance -------------------------------------------------------
 // A card comes in the way its command would run: the command is typed, and
@@ -43,6 +44,7 @@ const KEY_S = 0.045; // one key...
 const TYPING_MAX_S = 1.6; // ...but a long line is typed faster: nobody waits longer than this
 const ENTER_S = 0.25; // between the last key and the first line printed
 const LINE_S = 0.03; // one line printed
+const READ_S = 0.8; // between what one command printed and the first key of the next
 
 const FONT =
     "'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace";
@@ -60,6 +62,42 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * @returns {number} its characters, an emoji counting as one
  */
 export const width = (str) => [...str].length;
+
+/**
+ * Breaks a text into lines at its spaces, each as full as it can be.
+ * @param {string} str
+ * @param {number} most how many columns a line has
+ * @param {number} [first] how many the first one has, if something is there
+ *   already; it stays empty if not even one word fits
+ * @returns {string[]}
+ */
+export function wrap(str, most, first = most) {
+    const lines = [];
+    let line = "";
+    for (const word of str.split(" ")) {
+        const longer = line ? `${line} ${word}` : word;
+        if (width(longer) <= (lines.length ? most : first)) {
+            line = longer;
+        } else {
+            lines.push(line);
+            line = word;
+        }
+    }
+    return [...lines, line];
+}
+
+/**
+ * Breaks a text into as few lines as `wrap`, but as even as they can be: no
+ * word is left alone on the last one.
+ * @param {string} str
+ * @param {number} most how many columns a line has
+ * @returns {string[]}
+ */
+export function balanced(str, most) {
+    const lines = wrap(str, most);
+    const tighter = wrap(str, most - 1);
+    return tighter.length === lines.length ? balanced(str, most - 1) : lines;
+}
 
 /**
  * Where a grid column starts.
@@ -105,15 +143,16 @@ const RUN = /<text x="([\d.]+)" y="([\d.]+)" fill="([^"]+)" textLength="([\d.]+)
  * reads as part of it. The dots of a row are not worth hiding it for.
  * @param {string} drawn elements, the ones from `run` among them
  * @param {number} rows how many lines tall the card is
+ * @param {number} cols how many columns wide it is
  * @returns {string} a `<path>` element, to draw right under the text
  */
-function cellsBehind(drawn, rows) {
-    const screen = Array.from({ length: rows }, () => Array(COLS).fill(" "));
+function cellsBehind(drawn, rows, cols) {
+    const screen = Array.from({ length: rows }, () => Array(cols).fill(" "));
     for (const [, x, y, fill, length, end] of drawn.matchAll(RUN)) {
         if (fill === C.dots) continue;
-        const cols = Math.round(Number(length) / CHAR_W);
-        const from = Math.round((Number(x) - PAD) / CHAR_W) - (end ? cols : 0);
-        screen[(Number(y) - rowY(0)) / LINE_H].fill("#", from, from + cols);
+        const cells = Math.round(Number(length) / CHAR_W);
+        const from = Math.round((Number(x) - PAD) / CHAR_W) - (end ? cells : 0);
+        screen[(Number(y) - rowY(0)) / LINE_H].fill("#", from, from + cells);
     }
     const boxes = screen.flatMap((line, row) =>
         [...line.join("").matchAll(/#+/g)].map(({ 0: cells, index }) => {
@@ -185,50 +224,56 @@ export function prompt(who, row, command, { cursor = false, comment } = {}) {
 }
 
 /**
- * A card's entrance: its command is typed, key by key, and then what it
- * printed appears line by line. Nothing on the card is animated for it: two
+ * A command's entrance: it is typed, key by key, and then what it printed
+ * appears line by line. Nothing on the card is animated for it: two
  * covers in the card's own colour sit on top and step out of the way, one
  * across the command and one down the output, and a cursor rides the first.
  * Without animations, or under prefers-reduced-motion, the covers are not
  * there and the card is simply whole.
- * @param {number} from the column the command starts at
- * @param {number} keys how many characters are typed
- * @param {number} rows how many lines tall the card is
- * @param {number} wait seconds before the first key
+ * @param {object} typed
+ * @param {number} typed.from the column the command starts at
+ * @param {number} typed.row the row it is on
+ * @param {number} typed.keys how many characters are typed
+ * @param {number} typed.end the row after the last one it prints
+ * @param {number} typed.cardW how wide the card is, in pixels
+ * @param {number} typed.wait seconds before the first key
+ * @param {number} [typed.shown] seconds before its prompt is there
+ * @param {string} [typed.id] what sets its classes apart from those of another
+ *   command on the same card
  * @returns {{ body: string, css: string, done: number }} the covers and the
  *   cursor, to draw over everything else, the CSS that moves them, and how many
- *   seconds pass until the whole card is there
+ *   seconds pass until all it printed is there
  */
-function entrance(from, keys, rows, wait) {
+function entrance({ from, row, keys, end, cardW, wait, shown = 0, id = "" }) {
     const sec = (n) => `${+n.toFixed(2)}s`;
     const typing = Math.min(keys * KEY_S, TYPING_MAX_S);
     const enter = wait + typing + ENTER_S; // when the command runs
-    const lines = rows - 1; // every line under the command
+    const lines = end - row - 1; // every line under the command
     const printing = lines * LINE_S;
 
     const typedW = +(keys * CHAR_W).toFixed(1);
     const typedEnd = +(colX(from) + typedW).toFixed(1);
-    const top = PAD + LINE_H;
-    const bottom = PAD + rows * LINE_H;
+    const top = PAD + (row + 1) * LINE_H;
+    const bottom = PAD + end * LINE_H;
     const side = PAD - 10; // past the text, for what glows; short of the border
     return {
         body: [
-            `<rect class="typing" x="${colX(from)}" y="${PAD}" width="${typedW}" height="${LINE_H}" fill="${C.bg}"/>`,
-            run(from, 0, "_", C.accent, { cls: "caret" }),
-            `<rect class="printing" x="${side}" y="${top}" width="${WIDTH - side * 2}" height="${bottom - top}" fill="${C.bg}"/>`,
+            `<rect class="typing${id}" x="${colX(from)}" y="${PAD + row * LINE_H}" width="${typedW}" height="${LINE_H}" fill="${C.bg}"/>`,
+            run(from, row, "_", C.accent, { cls: `caret${id}` }),
+            `<rect class="printing${id}" x="${side}" y="${top}" width="${cardW - side * 2}" height="${bottom - top}" fill="${C.bg}"/>`,
         ].join("\n"),
         // each cover shrinks away from the edge it is pinned to, a character
         // or a line at a time; where it ends up is where it rests: gone
         css: `
-  .typing { transform: scaleX(0); transform-origin: ${typedEnd}px 0; animation: typing ${sec(typing)} steps(${keys}) ${sec(wait)} backwards; }
-  @keyframes typing { from { transform: scaleX(1); } }
-  .caret { opacity: 0; animation: caret-on ${sec(enter)} steps(1), caret-go ${sec(typing)} steps(${keys}) ${sec(wait)} both; }
-  @keyframes caret-on { from, to { opacity: 1; } }
-  @keyframes caret-go { to { transform: translateX(${typedW}px); } }
-  .printing { transform: scaleY(0); transform-origin: 0 ${bottom}px; animation: printing ${sec(printing)} steps(${lines}) ${sec(enter)} backwards; }
-  @keyframes printing { from { transform: scaleY(1); } }
+  .typing${id} { transform: scaleX(0); transform-origin: ${typedEnd}px 0; animation: typing${id} ${sec(typing)} steps(${keys}) ${sec(wait)} backwards; }
+  @keyframes typing${id} { from { transform: scaleX(1); } }
+  .caret${id} { opacity: 0; animation: caret-on${id} ${sec(enter - shown)} steps(1)${shown ? ` ${sec(shown)}` : ""}, caret-go${id} ${sec(typing)} steps(${keys}) ${sec(wait)} both; }
+  @keyframes caret-on${id} { from, to { opacity: 1; } }
+  @keyframes caret-go${id} { to { transform: translateX(${typedW}px); } }
+  .printing${id} { transform: scaleY(0); transform-origin: 0 ${bottom}px; animation: printing${id} ${sec(printing)} steps(${lines}) ${sec(enter)} backwards; }
+  @keyframes printing${id} { from { transform: scaleY(1); } }
   @media (prefers-reduced-motion: reduce) {
-    .typing, .caret, .printing { animation: none; }
+    .typing${id}, .caret${id}, .printing${id} { animation: none; }
   }`,
         done: enter + printing,
     };
@@ -237,12 +282,17 @@ function entrance(from, keys, rows, wait) {
 /**
  * The card itself: a dark, bordered terminal where one command was run. Its
  * first line is the prompt with the command, typed as the card loads; `body`
- * is what the command printed, from the line after.
+ * is what the command printed, from the line after. If there was another one
+ * `before`, that is typed first, and `body` has what both of them printed.
  * @param {object} card
  * @param {Who} card.who whose terminal it is
  * @param {string} card.command what was typed
  * @param {string} [card.comment] a shell comment after the command, without its `#`
  * @param {number} [card.wait] seconds before the first key
+ * @param {{ command: string, rows: number }} [card.before] a command that was
+ *   run before that one, and how many lines it takes: its prompt, what it
+ *   printed and a blank one
+ * @param {number} [card.cols] how many columns wide it is
  * @param {number} card.rows how many lines tall it is, the prompt included
  * @param {string} card.body the elements drawn under the prompt
  * @param {string} card.label what a screen reader gets instead of the drawing
@@ -256,28 +306,52 @@ function entrance(from, keys, rows, wait) {
  *   pixels: the snow that leaves that one goes on falling here
  * @returns {string} the whole `<svg>` document
  */
-export function card({ who, command, comment, wait = WAIT_S, rows, body, label, css = "", mounds, gap = 0, after = 0 }) {
+export function card({
+    who,
+    command,
+    comment,
+    wait = WAIT_S,
+    before,
+    cols = COLS,
+    rows,
+    body,
+    label,
+    css = "",
+    mounds,
+    gap = 0,
+    after = 0,
+}) {
+    const cardW = Math.round(cols * CHAR_W + PAD * 2);
     const height = PAD * 2 + rows * LINE_H;
     const keys = width(command) + (comment ? width(`  # ${comment}`) : 0);
-    const enters = entrance(typedFrom(who), keys, rows, wait);
-    const text = `${prompt(who, 0, command, { comment })}\n${body}`;
+    const from = typedFrom(who);
+    const row = before?.rows ?? 0; // the prompt's
+    // the first command prints down to the prompt of the second
+    const first =
+        before && entrance({ from, row: 0, keys: width(before.command), end: row + 1, cardW, wait, id: "-first" });
+    const starts = first ? first.done + READ_S : wait;
+    const last = entrance({ from, row, keys, end: rows, cardW, wait: starts, shown: first?.done });
+    const covers = [first?.body, last.body].filter(Boolean).join("\n");
+    const text = [before && prompt(who, 0, before.command), prompt(who, row, command, { comment }), body]
+        .filter(Boolean)
+        .join("\n");
     const above = gap + (mounds ? HEADROOM : 0);
-    const snow = mounds && snowOn({ width: WIDTH, height, above, after, mounds, from: enters.done });
+    const snow = mounds && snowOn({ width: cardW, height, above, after, mounds, from: last.done });
     // with snow, the text goes in a group of its own: the CSS of what a card
     // draws may count siblings, and the snow is not one of them
     const layers = snow
-        ? [snow.behind, cellsBehind(text, rows), `<g>\n${text}\n</g>`, enters.body, snow.over]
-        : [text, enters.body];
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-above} ${WIDTH} ${height + above}" width="${WIDTH}" height="${height + above}" role="img" aria-label="${esc(label)}" font-family="${FONT}" font-size="${FONT_SIZE}">
+        ? [snow.behind, cellsBehind(text, rows, cols), `<g>\n${text}\n</g>`, covers, snow.over]
+        : [text, covers];
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-above} ${cardW} ${height + above}" width="${cardW}" height="${height + above}" role="img" aria-label="${esc(label)}" font-family="${FONT}" font-size="${FONT_SIZE}">
 <style>
   text { white-space: pre; }
   .blink { animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .blink { animation: none; }
-  }${enters.css}${css}${snow?.css ?? ""}
+  }${first?.css ?? ""}${last.css}${css}${snow?.css ?? ""}
 </style>
-<rect x="0.75" y="0.75" width="${WIDTH - 1.5}" height="${height - 1.5}" rx="10" fill="${C.bg}" stroke="${C.border}" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="${cardW - 1.5}" height="${height - 1.5}" rx="10" fill="${C.bg}" stroke="${C.border}" stroke-width="1.5"/>
 ${layers.join("\n")}
 </svg>
 `;

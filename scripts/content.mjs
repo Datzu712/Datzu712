@@ -8,6 +8,8 @@ export const profile = {
     user: "juanes",
     host: "meddyg",
     fastfetchComment: "neofetch is for losers (and archived since 2024)",
+    // what `echo $WHY` says before anything else, and only on a phone
+    phoneWhy: "why are u using github on MOBILE",
     born: "2006-02-20",
     // first time I started coding in javascript creating discord bots lmfao
     codingSince: "2019-06-01",

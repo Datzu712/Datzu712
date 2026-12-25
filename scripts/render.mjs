@@ -1,4 +1,5 @@
-// Renders the profile README's two terminal cards into assets/.
+// Renders the profile README's two terminal cards into assets/, each of them
+// twice: the one for a computer, and a narrow one that can be read on a phone.
 //
 //   GITHUB_TOKEN=$(gh auth token) node scripts/render.mjs
 //
@@ -17,10 +18,12 @@ const assets = join(import.meta.dirname, "..", "assets");
 const now = process.env.NOW ? new Date(process.env.NOW) : new Date();
 const stats = await fetchStats(LOGIN);
 
-const first = fastfetch(stats, now);
-const second = projectList(heightOf(first)); // the README stacks them in this order
-
 mkdirSync(assets, { recursive: true });
-writeFileSync(join(assets, "fastfetch.svg"), first);
-writeFileSync(join(assets, "projects.svg"), second);
+for (const narrow of [false, true]) {
+    const first = fastfetch(stats, now, { narrow });
+    const second = projectList(heightOf(first), { narrow }); // the README stacks them in this order
+    const suffix = narrow ? "-narrow" : "";
+    writeFileSync(join(assets, `fastfetch${suffix}.svg`), first);
+    writeFileSync(join(assets, `projects${suffix}.svg`), second);
+}
 console.log("rendered", JSON.stringify(stats));

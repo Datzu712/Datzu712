@@ -26,7 +26,7 @@ const PACES = [0.85, 1, 1.15];
 const SWAY_S = 3.7; // from one side to the other
 const COMES_IN_S = 2.5; // from the first flake showing to all of them
 const SIDE = 14; // no flake closer than this to the sides, in pixels
-const FALLS = 1200; // how far they fall before it all repeats: no image is taller
+const FALLS = 1200; // how far they fall before it all repeats, or more if an image is taller
 const SEED = 24;
 
 // --- knobs: the pile -----------------------------------------------------------
@@ -174,7 +174,8 @@ function pile(width, mounds) {
  * @param {number} card.above how much room there is over it, in pixels: HEADROOM
  *   at least
  * @param {number} card.after how much image there is before this one, in
- *   pixels: the flakes that leave it through the bottom come into this one
+ *   pixels: the flakes that leave it through the bottom come into this one.
+ *   If either is taller than FALLS, that has to be the taller of the two.
  * @param {Mound[]} card.mounds what the snow ends up piled into
  * @param {number} card.from seconds after the card loads that it starts to snow
  * @returns {{ behind: string, over: string, css: string }} what to draw between
@@ -185,15 +186,17 @@ export function snowOn({ width, height, above, after, mounds, from }) {
     const { top, outline } = pile(width, mounds);
     const lands = from + COMES_IN_S / 2; // the first flakes, on the bare edge
 
-    // the same dice for every card, whatever its size: it is one snowfall
+    // the same dice for every card, whatever its size: it is one snowfall, and
+    // it takes both as long to repeat
     const dice = seeded(SEED);
+    const repeats = Math.max(FALLS, above + height, after);
     const falling = flakes({
         top: -above,
         width,
         height: above + height,
         after,
-        falls: FALLS,
-        count: ((width * FALLS) / 10_000) * FLAKES,
+        falls: repeats,
+        count: ((width * repeats) / 10_000) * FLAKES,
         // one in each strip of the card, anywhere in it: no gaps, no clumps
         place: (i, of, sway) => SIDE + ((i + dice()) / of) * (width - SIDE * 2 - sway),
         random: dice,

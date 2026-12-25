@@ -1,14 +1,13 @@
 // Card 1: `fastfetch`. The logo on the left, and on the right a panel of
 // `key: ........ value` rows in four blocks: about, Reads, GitHub, Contact.
+// On the narrow one, for phones, the panel goes under the logo.
 import { about, christmas, contact, profile, reads } from "../content.mjs";
 import { archLogo } from "../lib/arch-logo.mjs";
 import { EQUALIZER_COLS, barGraph, equalizer, equalizerCss, star, starCss, swatch } from "../lib/glyphs.mjs";
 import { shimmer } from "../lib/shimmer.mjs";
-import { C, COLS, card, rule, run, userAtHost, width } from "../lib/term.mjs";
+import { C, COLS, NARROW_COLS, balanced, card, rule, run, userAtHost, width, wrap } from "../lib/term.mjs";
 import { local, monthDay, plural, span } from "../lib/time.mjs";
 
-const LEFT = 42; // first column of the panel: the logo is 38 wide
-const RIGHT = COLS; // its right edge
 const CELL_GAP = 3; // " | " between two cells on one line
 const TURN_S = 5; // how long each value of a rotating row shows, in seconds
 const SWATCH_COLS = 3; // how wide one colour of the palette is
@@ -19,19 +18,48 @@ const PALETTE = [C.border, C.dots, C.muted, C.body, C.text, C.accent, C.glint, C
 // At Christmas the logo is the tree: it has the shape already, so all it needs
 // is its lights, which take the place of the glint, and a star on top.
 const LIGHTS = ["#ff5a4f", C.green, C.glint];
-const TIP = 19.5; // the column the tip of the logo is over
+const TIP = 19.5; // the column of the logo its tip is over
+
 /**
- * Where the snow piles up on this card, then.
- * @type {import("../lib/snow.mjs").Mound[]}
+ * Where things go on the card.
+ * @typedef {object} Layout
+ * @property {boolean} narrow one thing under the other: no room for two side by side
+ * @property {number} logo the first column of the logo: it is 38 wide
+ * @property {number} left the first column of the panel
+ * @property {number} right its right edge, and the card's
+ * @property {import("../lib/snow.mjs").Mound[]} mounds where the snow piles up, at Christmas
  */
-const MOUNDS = [
-    { at: 110, spread: 120, height: 30 },
-    { at: 200, spread: 60, height: 6 },
-    { at: 508, spread: 14, height: 6 },
-    { at: 583, spread: 16, height: 8 },
-    { at: 832, spread: 74, height: 33 },
-    { at: 947, spread: 40, height: 9 },
-];
+
+/** @type {Layout} */
+const WIDE = {
+    narrow: false,
+    logo: 0,
+    left: 42,
+    right: COLS,
+    mounds: [
+        { at: 110, spread: 120, height: 30 },
+        { at: 200, spread: 60, height: 6 },
+        { at: 508, spread: 14, height: 6 },
+        { at: 583, spread: 16, height: 8 },
+        { at: 832, spread: 74, height: 33 },
+        { at: 947, spread: 40, height: 9 },
+    ],
+};
+
+/** @type {Layout} */
+const NARROW = {
+    narrow: true,
+    logo: 1,
+    left: 0,
+    right: NARROW_COLS,
+    mounds: [
+        { at: 74, spread: 70, height: 26 },
+        { at: 158, spread: 34, height: 6 },
+        { at: 262, spread: 14, height: 5 },
+        { at: 366, spread: 52, height: 31 },
+        { at: 420, spread: 24, height: 7 },
+    ],
+};
 
 /**
  * `key: ......`, the dots stopping a space short of where the value starts.
@@ -82,10 +110,13 @@ function takingTurns(runs) {
  * method draws at the current row and moves on to the next.
  * @param {string[]} out where the drawn elements are pushed
  * @param {number} startRow the row of its first line
+ * @param {Layout} layout
  */
-function panel(out, startRow) {
+function panel(out, startRow, { narrow, left, right }) {
     let row = startRow;
     let css = "";
+    /** how many columns are left for a value next to `key: . ` */
+    const room = (/** @type {string} */ key) => right - left - width(`${key}: . `);
     return {
         /** the next free row: once the panel is written, how tall the card is */
         get row() {
@@ -98,7 +129,7 @@ function panel(out, startRow) {
         /** `user@host` and a rule to the edge */
         header() {
             const name = `${profile.user}@${profile.host}`;
-            out.push(userAtHost(profile, LEFT, row), rule(LEFT + width(name) + 1, RIGHT, row));
+            out.push(userAtHost(profile, left, row), rule(left + width(name) + 1, right, row));
             row += 1;
         },
         /**
@@ -107,31 +138,40 @@ function panel(out, startRow) {
          */
         section(title) {
             row += 1;
-            out.push(run(LEFT, row, title, C.text), rule(LEFT + width(title) + 1, RIGHT, row));
+            out.push(run(left, row, title, C.text), rule(left + width(title) + 1, right, row));
             row += 1;
         },
         /**
-         * `key: ........ value`, the value flush right.
+         * `key: ........ value`, the value flush right. On a narrow card, what
+         * does not fit goes on under it.
          * @param {string} key
          * @param {string} value
          * @param {string} [valueFill] the value's colour
          */
         field(key, value, valueFill = C.text) {
-            out.push(keyAndDots(LEFT, RIGHT, row, key, width(value)), run(RIGHT, row, value, valueFill, { end: true }));
-            row += 1;
+            const lines = narrow ? wrap(value, right - left, room(key)) : [value];
+            out.push(keyAndDots(left, right, row, key, width(lines[0])));
+            for (const line of lines) {
+                out.push(run(right, row, line, valueFill, { end: true }));
+                row += 1;
+            }
         },
         /**
          * `key: ........ ♪ track` and an equalizer: the tracks take turns in
-         * the same place, and the equalizer never stops.
+         * the same place, and the equalizer never stops. On a narrow card they
+         * are all under the key if one of them is too long to be beside it.
          * @param {string} key
          * @param {string[]} tracks
          */
         playing(key, tracks) {
             const titles = tracks.map((track) => `♪ ${track}`);
-            const bars = RIGHT - EQUALIZER_COLS; // the equalizer's first column
-            const turns = takingTurns(titles.map((title) => run(bars - 1, row, title, C.text, { end: true })));
+            const bars = right - EQUALIZER_COLS; // the equalizer's first column
             const taken = Math.max(...titles.map(width)) + 1 + EQUALIZER_COLS;
-            out.push(keyAndDots(LEFT, RIGHT, row, key, taken), turns.body, equalizer(bars, row, C.text));
+            const under = narrow && taken > room(key);
+            out.push(keyAndDots(left, right, row, key, under ? 0 : taken));
+            if (under) row += 1;
+            const turns = takingTurns(titles.map((title) => run(bars - 1, row, title, C.text, { end: true })));
+            out.push(turns.body, equalizer(bars, row, C.text));
             css += turns.css + equalizerCss;
             row += 1;
         },
@@ -140,7 +180,7 @@ function panel(out, startRow) {
          * @param {number[]} values
          */
         graph(values) {
-            out.push(barGraph(LEFT, row, RIGHT - LEFT, values, C.green, C.dots));
+            out.push(barGraph(left, row, right - left, values, C.green, C.dots));
             row += 1;
         },
         /**
@@ -149,19 +189,24 @@ function panel(out, startRow) {
          */
         palette(colours) {
             row += 1;
-            colours.forEach((colour, i) => out.push(swatch(LEFT + i * SWATCH_COLS, row, SWATCH_COLS, colour)));
+            colours.forEach((colour, i) => out.push(swatch(left + i * SWATCH_COLS, row, SWATCH_COLS, colour)));
             row += 1;
         },
         /**
-         * Several short `key: .. value` pairs on one line, in equal parts.
+         * Several short `key: .. value` pairs on one line, in equal parts. On a
+         * narrow card, each on a line of its own.
          * @param {[key: string, value: string][]} pairs
          */
         cells(pairs) {
-            const part = (RIGHT - LEFT) / pairs.length;
+            if (narrow) {
+                for (const [key, value] of pairs) this.field(key, value);
+                return;
+            }
+            const part = (right - left) / pairs.length;
             pairs.forEach(([key, value], i) => {
                 const last = i === pairs.length - 1;
-                const from = Math.round(LEFT + i * part);
-                const to = Math.round(LEFT + (i + 1) * part) - (last ? 0 : CELL_GAP);
+                const from = Math.round(left + i * part);
+                const to = Math.round(left + (i + 1) * part) - (last ? 0 : CELL_GAP);
                 out.push(keyAndDots(from, to, row, key, width(value)), run(to, row, value, C.text, { end: true }));
                 if (!last) out.push(run(to + 1, row, "|", C.dots));
             });
@@ -174,14 +219,27 @@ function panel(out, startRow) {
  * Renders the fastfetch card.
  * @param {import("../github.mjs").Stats} stats the numbers in its GitHub block
  * @param {Date} now the moment it is rendered: the uptime is counted to it
+ * @param {object} [options]
+ * @param {boolean} [options.narrow=false] the one for phones
  * @returns {string} the card, as an SVG document
  */
-export function fastfetch(stats, now) {
+export function fastfetch(stats, now, { narrow = false } = {}) {
+    const layout = narrow ? NARROW : WIDE;
     const today = local(now);
     const out = [];
 
-    const top = 2; // under the prompt and a blank line
-    const info = panel(out, top);
+    // a phone gets a word before anything else, from a command of its own
+    const why = narrow ? balanced(profile.phoneWhy, layout.right) : [];
+    why.forEach((line, i) => out.push(run(0, i + 1, line, C.text)));
+    const start = narrow ? why.length + 2 : 0; // the row of the prompt: after that and a blank line
+
+    // the comment goes after the command, or under it where it does not fit
+    const under = narrow ? balanced(profile.fastfetchComment, layout.right - 2).map((line) => `# ${line}`) : [];
+    under.forEach((line, i) => out.push(run(0, start + i + 1, line, C.muted)));
+
+    const top = start + under.length + 2; // under the prompt and a blank line
+    const starRows = christmas ? 1 : 0; // what the star on the logo takes, over it
+    const info = panel(out, narrow ? top + starRows + archLogo.length + 1 : top, layout);
 
     info.header();
     const age = span(profile.born, today);
@@ -218,22 +276,26 @@ export function fastfetch(stats, now) {
 
     const rows = info.row;
 
-    // the logo, centred against the panel, shimmering as it does on the site
-    const logoTop = top + Math.max(0, Math.round((rows - top - archLogo.length) / 2));
-    const logo = shimmer(archLogo, logoTop, C.accent, christmas ? LIGHTS : C.glint);
+    // the logo, centred against the panel or on top of it, shimmering as it does
+    // on the site
+    const logoTop = narrow ? top + starRows : top + Math.max(0, Math.round((rows - top - archLogo.length) / 2));
+    const lines = archLogo.map((line) => " ".repeat(layout.logo) + line);
+    const logo = shimmer(lines, logoTop, C.accent, christmas ? LIGHTS : C.glint);
     out.push(logo.body);
-    if (christmas) out.push(star(TIP, logoTop - 1, C.glint, C.accent));
+    if (christmas) out.push(star(layout.logo + TIP, logoTop - 1, C.glint, C.accent));
 
     const written = [...about, ...reads, ...contact].filter(([, value]) => typeof value === "string");
     const label = `fastfetch for ${profile.name}. ` + written.map(([key, value]) => `${key}: ${value}`).join(". ");
     return card({
         who: profile,
         command: "fastfetch",
-        comment: profile.fastfetchComment,
+        comment: narrow ? undefined : profile.fastfetchComment,
+        before: narrow ? { command: "echo $WHY", rows: start } : undefined,
+        cols: layout.right,
         rows,
         body: out.join("\n"),
         label,
         css: info.css + logo.css + (christmas ? starCss : ""),
-        mounds: christmas ? MOUNDS : undefined,
+        mounds: christmas ? layout.mounds : undefined,
     });
 }
