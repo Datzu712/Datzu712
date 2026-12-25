@@ -1,0 +1,512 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -46 440 1466" width="440" height="1466" role="img" aria-label="fastfetch for Juan Esteban Sánchez. OS: Arch Linux, btw. Host: Costa Rica, UTC-6. Role: CTO @ Meddyg. Studying: Software Engineering, Fidélitas. Specs.Auth: OAuth2 (all 7,000 RFCs), OIDC. Specs.Health: FHIR R5, SMART on FHIR, HL7, IHE. Main language: TypeScript. Stack: NestJS, React, PostgreSQL, Keycloak. Learning: Rust. Email: juan@meddyg.com. LinkedIn: in/juanescr. Web: juanes.meddyg.com" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="16">
+<style>
+  text { white-space: pre; }
+  .blink { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .blink { animation: none; }
+  }
+  .typing-first { transform: scaleX(0); transform-origin: 287.2px 0; animation: typing-first 0.4s steps(9) 0.4s backwards; }
+  @keyframes typing-first { from { transform: scaleX(1); } }
+  .caret-first { opacity: 0; animation: caret-on-first 1.05s steps(1), caret-go-first 0.4s steps(9) 0.4s both; }
+  @keyframes caret-on-first { from, to { opacity: 1; } }
+  @keyframes caret-go-first { to { transform: translateX(86.4px); } }
+  .printing-first { transform: scaleY(0); transform-origin: 0 116px; animation: printing-first 0.09s steps(3) 1.05s backwards; }
+  @keyframes printing-first { from { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .typing-first, .caret-first, .printing-first { animation: none; }
+  }
+  .typing { transform: scaleX(0); transform-origin: 287.2px 0; animation: typing 0.4s steps(9) 1.95s backwards; }
+  @keyframes typing { from { transform: scaleX(1); } }
+  .caret { opacity: 0; animation: caret-on 1.46s steps(1) 1.15s, caret-go 0.4s steps(9) 1.95s both; }
+  @keyframes caret-on { from, to { opacity: 1; } }
+  @keyframes caret-go { to { transform: translateX(86.4px); } }
+  .printing { transform: scaleY(0); transform-origin: 0 1392px; animation: printing 1.74s steps(58) 2.6s backwards; }
+  @keyframes printing { from { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .typing, .caret, .printing { animation: none; }
+  }
+  .band { opacity: 0; animation: band 45s linear infinite; }
+  @keyframes band {
+    0% { opacity: 0; } 1% { opacity: 1; }
+    10.11% { opacity: 1; } 11.11% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .band { animation: none; }
+    .band:first-of-type { opacity: 1; }
+  }
+  .eq :nth-child(1) { transform: scaleY(0.375); animation: eq0 1.6s steps(1) infinite; }
+  @keyframes eq0 { 0% { transform: scaleY(0.375); } 12.5% { transform: scaleY(0.75); } 25% { transform: scaleY(0.5); } 37.5% { transform: scaleY(0.875); } 50% { transform: scaleY(0.625); } 62.5% { transform: scaleY(1); } 75% { transform: scaleY(0.5); } 87.5% { transform: scaleY(0.25); } }
+  .eq :nth-child(2) { transform: scaleY(0.75); animation: eq1 1.84s steps(1) infinite; }
+  @keyframes eq1 { 0% { transform: scaleY(0.75); } 12.5% { transform: scaleY(1); } 25% { transform: scaleY(0.625); } 37.5% { transform: scaleY(0.875); } 50% { transform: scaleY(0.375); } 62.5% { transform: scaleY(0.75); } 75% { transform: scaleY(1); } 87.5% { transform: scaleY(0.5); } }
+  .eq :nth-child(3) { transform: scaleY(0.5); animation: eq2 1.44s steps(1) infinite; }
+  @keyframes eq2 { 0% { transform: scaleY(0.5); } 12.5% { transform: scaleY(0.875); } 25% { transform: scaleY(1); } 37.5% { transform: scaleY(0.625); } 50% { transform: scaleY(0.75); } 62.5% { transform: scaleY(0.375); } 75% { transform: scaleY(0.625); } 87.5% { transform: scaleY(0.875); } }
+  .eq :nth-child(4) { transform: scaleY(0.25); animation: eq3 2s steps(1) infinite; }
+  @keyframes eq3 { 0% { transform: scaleY(0.25); } 12.5% { transform: scaleY(0.5); } 25% { transform: scaleY(0.375); } 37.5% { transform: scaleY(0.75); } 50% { transform: scaleY(0.25); } 62.5% { transform: scaleY(0.625); } 75% { transform: scaleY(0.375); } 87.5% { transform: scaleY(0.125); } }
+  @media (prefers-reduced-motion: reduce) {
+    .eq :nth-child(n) { animation: none; }
+  }
+  .swap :last-child { opacity: 0; filter: url(#glint); }
+  .e0h0 :first-child { animation: e0h0-out 5s ease-in-out var(--at) infinite; }
+  .e0h0 :last-child { animation: e0h0-in 5s ease-in-out var(--at) infinite; }
+  @keyframes e0h0-out { 0%, 27%, 100% { opacity: 1; } 9%, 18% { opacity: 0; } }
+  @keyframes e0h0-in { 0%, 27%, 100% { opacity: 0; } 9%, 18% { opacity: 1; } }
+  .e0h1 :first-child { animation: e0h1-out 5s ease-in-out var(--at) infinite; }
+  .e0h1 :last-child { animation: e0h1-in 5s ease-in-out var(--at) infinite; }
+  @keyframes e0h1-out { 0%, 35%, 100% { opacity: 1; } 9%, 26% { opacity: 0; } }
+  @keyframes e0h1-in { 0%, 35%, 100% { opacity: 0; } 9%, 26% { opacity: 1; } }
+  .e0h2 :first-child { animation: e0h2-out 5s ease-in-out var(--at) infinite; }
+  .e0h2 :last-child { animation: e0h2-in 5s ease-in-out var(--at) infinite; }
+  @keyframes e0h2-out { 0%, 43%, 100% { opacity: 1; } 9%, 34% { opacity: 0; } }
+  @keyframes e0h2-in { 0%, 43%, 100% { opacity: 0; } 9%, 34% { opacity: 1; } }
+  .e1h0 :first-child { animation: e1h0-out 10s ease-in-out var(--at) infinite; }
+  .e1h0 :last-child { animation: e1h0-in 10s ease-in-out var(--at) infinite; }
+  @keyframes e1h0-out { 0%, 13.5%, 100% { opacity: 1; } 4.5%, 9% { opacity: 0; } }
+  @keyframes e1h0-in { 0%, 13.5%, 100% { opacity: 0; } 4.5%, 9% { opacity: 1; } }
+  .e1h1 :first-child { animation: e1h1-out 10s ease-in-out var(--at) infinite; }
+  .e1h1 :last-child { animation: e1h1-in 10s ease-in-out var(--at) infinite; }
+  @keyframes e1h1-out { 0%, 17.5%, 100% { opacity: 1; } 4.5%, 13% { opacity: 0; } }
+  @keyframes e1h1-in { 0%, 17.5%, 100% { opacity: 0; } 4.5%, 13% { opacity: 1; } }
+  .e1h2 :first-child { animation: e1h2-out 10s ease-in-out var(--at) infinite; }
+  .e1h2 :last-child { animation: e1h2-in 10s ease-in-out var(--at) infinite; }
+  @keyframes e1h2-out { 0%, 21.5%, 100% { opacity: 1; } 4.5%, 17% { opacity: 0; } }
+  @keyframes e1h2-in { 0%, 21.5%, 100% { opacity: 0; } 4.5%, 17% { opacity: 1; } }
+  .e2h0 :first-child { animation: e2h0-out 15s ease-in-out var(--at) infinite; }
+  .e2h0 :last-child { animation: e2h0-in 15s ease-in-out var(--at) infinite; }
+  @keyframes e2h0-out { 0%, 9%, 100% { opacity: 1; } 3%, 6% { opacity: 0; } }
+  @keyframes e2h0-in { 0%, 9%, 100% { opacity: 0; } 3%, 6% { opacity: 1; } }
+  .e2h1 :first-child { animation: e2h1-out 15s ease-in-out var(--at) infinite; }
+  .e2h1 :last-child { animation: e2h1-in 15s ease-in-out var(--at) infinite; }
+  @keyframes e2h1-out { 0%, 11.67%, 100% { opacity: 1; } 3%, 8.67% { opacity: 0; } }
+  @keyframes e2h1-in { 0%, 11.67%, 100% { opacity: 0; } 3%, 8.67% { opacity: 1; } }
+  .e2h2 :first-child { animation: e2h2-out 15s ease-in-out var(--at) infinite; }
+  .e2h2 :last-child { animation: e2h2-in 15s ease-in-out var(--at) infinite; }
+  @keyframes e2h2-out { 0%, 14.33%, 100% { opacity: 1; } 3%, 11.33% { opacity: 0; } }
+  @keyframes e2h2-in { 0%, 14.33%, 100% { opacity: 0; } 3%, 11.33% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .swap :first-child, .swap :last-child { animation: none; }
+    .swap:nth-of-type(5n) :first-child { opacity: 0; }
+    .swap:nth-of-type(5n) :last-child { opacity: 1; }
+  }
+  .halo { animation: halo 3.4s ease-in-out infinite; }
+  @keyframes halo { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .halo { animation: none; }
+  }
+  .snow { stroke: #b8c4cf; }
+  .snow, .growing { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .drift { display: none; }
+    .snow, .growing { display: inline; }
+    .snow { animation: snow 2.5s ease-out 4.34s backwards; }
+    .fall { animation: fall linear infinite; }
+    .sway { animation: sway 3.7s ease-in-out infinite alternate; }
+    @keyframes snow { from { opacity: 0; } }
+    @keyframes fall { to { transform: translateY(var(--falls)); } }
+    @keyframes sway { to { transform: translateX(var(--sway)); } }
+  }
+  @media (prefers-color-scheme: light) {
+    .snow, .drift { stroke: #9fb0c0; }
+  }
+</style>
+<rect x="0.75" y="0.75" width="438.5" height="1418.5" rx="10" fill="#0a0a0a" stroke="#222222" stroke-width="1.5"/>
+<svg class="snow" y="-46" width="440" height="1466" style="--falls:1466px" fill="none" stroke-linecap="round">
+<g class="sway" stroke-opacity="0.45" stroke-width="2.4" style="--sway:5px;animation-delay:0s">
+<path class="fall" style="animation-duration:86.24s" d="M25.26 1413h.01M25.26 -53h.01M57.89 128.61h.01M57.89 -1337.39h.01M99.64 171.43h.01M99.64 -1294.57h.01M124.93 673.55h.01M124.93 -792.45h.01M179.43 1148.1h.01M179.43 -317.9h.01M205.42 483.32h.01M205.42 -982.68h.01M220.56 642.34h.01M220.56 -823.66h.01M274.19 526.98h.01M274.19 -939.02h.01M317.13 1341.31h.01M317.13 -124.69h.01M336.54 469.44h.01M336.54 -996.56h.01M379.66 564.11h.01M379.66 -901.89h.01M419.83 928.44h.01M419.83 -537.56h.01"/>
+<path class="fall" style="animation-duration:73.3s" d="M36.33 201.73h.01M36.33 -1264.27h.01M54.32 1166.72h.01M54.32 -299.28h.01M113.22 1197.79h.01M113.22 -268.21h.01M122.27 315.53h.01M122.27 -1150.47h.01M174.02 1192.68h.01M174.02 -273.32h.01M197.21 696.95h.01M197.21 -769.05h.01M219.74 1143.17h.01M219.74 -322.83h.01M280.03 619.15h.01M280.03 -846.85h.01M302 545.4h.01M302 -920.6h.01M349.35 1129.08h.01M349.35 -336.92h.01M375.76 660.05h.01M375.76 -805.95h.01M398.13 936.34h.01M398.13 -529.66h.01"/>
+<path class="fall" style="animation-duration:63.74s" d="M18.76 1350.44h.01M18.76 -115.56h.01M66.39 542.17h.01M66.39 -923.83h.01M114.35 1150.91h.01M114.35 -315.09h.01M140.48 48.48h.01M140.48 -1417.52h.01M183.34 1034.14h.01M183.34 -431.86h.01M214.07 726.91h.01M214.07 -739.09h.01M231.28 136.62h.01M231.28 -1329.38h.01M282.74 975.06h.01M282.74 -490.94h.01M317.56 387.72h.01M317.56 -1078.28h.01M349.79 1073.79h.01M349.79 -392.21h.01M366.24 1184.04h.01M366.24 -281.96h.01M390.91 1427.96h.01M390.91 -38.04h.01"/>
+</g>
+<g class="sway" stroke-opacity="0.8" stroke-width="2.4" style="--sway:9px;animation-delay:-0.93s">
+<path class="fall" style="animation-duration:59.47s" d="M30.43 1330.2h.01M30.43 -135.8h.01M95.5 346.99h.01M95.5 -1119.01h.01M137.05 815.96h.01M137.05 -650.04h.01M201.73 1265.19h.01M201.73 -200.81h.01M267.54 506.43h.01M267.54 -959.57h.01M330.06 44.53h.01M330.06 -1421.47h.01M396.23 142.82h.01M396.23 -1323.18h.01"/>
+<path class="fall" style="animation-duration:50.55s" d="M58.99 208.9h.01M58.99 -1257.1h.01M117.37 475.28h.01M117.37 -990.72h.01M131.98 483.86h.01M131.98 -982.14h.01M224.62 403.57h.01M224.62 -1062.43h.01M285.87 807.37h.01M285.87 -658.63h.01M318.2 429.43h.01M318.2 -1036.57h.01M395.11 89.8h.01M395.11 -1376.2h.01"/>
+<path class="fall" style="animation-duration:43.96s" d="M68.55 819.27h.01M68.55 -646.73h.01M100.66 1376.03h.01M100.66 -89.97h.01M139.92 309.68h.01M139.92 -1156.32h.01M225.7 326.74h.01M225.7 -1139.26h.01M268.16 615.6h.01M268.16 -850.4h.01M348.55 343.58h.01M348.55 -1122.42h.01M391.76 709.35h.01M391.76 -756.65h.01"/>
+</g>
+<g class="sway" stroke-opacity="0.5" stroke-width="1.2" style="--sway:11px;animation-delay:-1.85s">
+<path class="fall" style="animation-duration:50.73s" d="M18.32 207.85v8m-3.5-6 7 4m0-4-7 4M18.32 -1258.15v8m-3.5-6 7 4m0-4-7 4M301.6 1302.32v8m-3.5-6 7 4m0-4-7 4M301.6 -163.68v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:43.12s" d="M115.04 918.21v8m-3.5-6 7 4m0-4-7 4M115.04 -547.79v8m-3.5-6 7 4m0-4-7 4M299.63 811v8m-3.5-6 7 4m0-4-7 4M299.63 -655v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:37.49s" d="M89.75 1085.38v8m-3.5-6 7 4m0-4-7 4M89.75 -380.62v8m-3.5-6 7 4m0-4-7 4M374.98 884.86v8m-3.5-6 7 4m0-4-7 4M374.98 -581.14v8m-3.5-6 7 4m0-4-7 4"/>
+</g>
+<g class="sway" stroke-opacity="1" stroke-width="1.2" style="--sway:15px;animation-delay:-2.78s">
+<path class="fall" style="animation-duration:39.2s" d="M94.64 1340.06v8m-3.5-6 7 4m0-4-7 4M94.64 -125.94v8m-3.5-6 7 4m0-4-7 4M338.87 1151.65v8m-3.5-6 7 4m0-4-7 4M338.87 -314.35v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:33.32s" d="M109.92 1103.3v8m-3.5-6 7 4m0-4-7 4M109.92 -362.7v8m-3.5-6 7 4m0-4-7 4M254.06 128.93v8m-3.5-6 7 4m0-4-7 4M254.06 -1337.07v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:28.97s" d="M54.27 435.17v8m-3.5-6 7 4m0-4-7 4M54.27 -1030.83v8m-3.5-6 7 4m0-4-7 4M397.28 660.41v8m-3.5-6 7 4m0-4-7 4M397.28 -805.59v8m-3.5-6 7 4m0-4-7 4"/>
+</g>
+</svg>
+<path d="M23.2 28h134.4v22h-134.4zM157.6 28h38.4v22h-38.4zM196 28h96v22h-96zM23.2 50h316.8v22h-316.8zM23.2 94h134.4v22h-134.4zM157.6 94h38.4v22h-38.4zM196 94h96v22h-96zM23.2 116h240v22h-240zM23.2 138h268.8v22h-268.8zM215.2 204h28.8v22h-28.8zM205.6 226h48v22h-48zM196 248h57.6v22h-57.6zM186.4 270h76.8v22h-76.8zM176.8 292h96v22h-96zM176.8 314h105.6v22h-105.6zM157.6 336h134.4v22h-134.4zM148 358h153.6v22h-153.6zM138.4 380h172.8v22h-172.8zM128.8 402h201.6v22h-201.6zM119.2 424h220.8v22h-220.8zM109.6 446h240v22h-240zM100 468h105.6v22h-105.6zM253.6 468h105.6v22h-105.6zM90.4 490h105.6v22h-105.6zM263.2 490h105.6v22h-105.6zM80.8 512h115.2v22h-115.2zM263.2 512h105.6v22h-105.6zM61.6 534h134.4v22h-134.4zM263.2 534h124.8v22h-124.8zM52 556h96v22h-96zM301.6 556h96v22h-96zM42.4 578h57.6v22h-57.6zM349.6 578h57.6v22h-57.6zM42.4 600h28.8v22h-28.8zM378.4 600h28.8v22h-28.8zM23.2 644h134.4v22h-134.4zM23.2 666h38.4v22h-38.4zM263.2 666h153.6v22h-153.6zM23.2 688h57.6v22h-57.6zM244 688h172.8v22h-172.8zM23.2 710h76.8v22h-76.8zM224.8 710h192v22h-192zM23.2 732h76.8v22h-76.8zM148 732h268.8v22h-268.8zM23.2 754h57.6v22h-57.6zM292 754h124.8v22h-124.8zM23.2 776h96v22h-96zM205.6 776h211.2v22h-211.2zM320.8 798h96v22h-96zM23.2 820h105.6v22h-105.6zM186.4 820h182.4v22h-182.4zM23.2 864h57.6v22h-57.6zM23.2 886h115.2v22h-115.2zM176.8 886h240v22h-240zM368.8 908h48v22h-48zM23.2 930h134.4v22h-134.4zM186.4 930h230.4v22h-230.4zM330.4 952h86.4v22h-86.4zM23.2 974h144v22h-144zM311.2 974h105.6v22h-105.6zM23.2 996h67.2v22h-67.2zM157.6 996h259.2v22h-259.2zM330.4 1018h86.4v22h-86.4zM23.2 1040h96v22h-96zM368.8 1040h48v22h-48zM23.2 1084h67.2v22h-67.2zM23.2 1106h67.2v22h-67.2zM388 1106h28.8v22h-28.8zM23.2 1128h67.2v22h-67.2zM388 1128h28.8v22h-28.8zM23.2 1150h105.6v22h-105.6zM388 1150h28.8v22h-28.8zM23.2 1172h144v22h-144zM196 1172h220.8v22h-220.8zM23.2 1216h105.6v22h-105.6zM253.6 1216h163.2v22h-163.2zM23.2 1260h76.8v22h-76.8zM23.2 1282h67.2v22h-67.2zM263.2 1282h153.6v22h-153.6zM23.2 1304h96v22h-96zM301.6 1304h115.2v22h-115.2zM23.2 1326h48v22h-48zM244 1326h172.8v22h-172.8z" fill="#0a0a0a"/>
+<g>
+<text x="28" y="43" fill="#f5d800" textLength="57.6">juanes</text>
+<text x="85.6" y="43" fill="#e8e8e8" textLength="9.6">@</text>
+<text x="95.2" y="43" fill="#f5d800" textLength="57.6">meddyg</text>
+<text x="162.4" y="43" fill="#8a8a8a" textLength="28.8">~ $</text>
+<text x="200.8" y="43" fill="#e8e8e8" textLength="86.4">echo $WHY</text>
+<text x="28" y="109" fill="#f5d800" textLength="57.6">juanes</text>
+<text x="85.6" y="109" fill="#e8e8e8" textLength="9.6">@</text>
+<text x="95.2" y="109" fill="#f5d800" textLength="57.6">meddyg</text>
+<text x="162.4" y="109" fill="#8a8a8a" textLength="28.8">~ $</text>
+<text x="200.8" y="109" fill="#e8e8e8" textLength="86.4">fastfetch</text>
+<text x="28" y="65" fill="#e8e8e8" textLength="307.2">why are u using github on MOBILE</text>
+<text x="28" y="131" fill="#8a8a8a" textLength="230.4"># neofetch is for losers</text>
+<text x="28" y="153" fill="#8a8a8a" textLength="259.2"># (and archived since 2024)</text>
+<text x="28" y="659" fill="#f5d800" textLength="57.6">juanes</text>
+<text x="85.6" y="659" fill="#e8e8e8" textLength="9.6">@</text>
+<text x="95.2" y="659" fill="#f5d800" textLength="57.6">meddyg</text>
+<line x1="162.4" x2="412" y1="654" y2="654" stroke="#222222" stroke-width="1.5"/>
+<text x="28" y="681" fill="#f5d800" textLength="28.8">OS:</text>
+<text x="66.4" y="681" fill="#3a3a3a" textLength="192">....................</text>
+<text x="412" y="681" fill="#e8e8e8" textLength="144" text-anchor="end">Arch Linux, btw</text>
+<text x="28" y="703" fill="#f5d800" textLength="48">Host:</text>
+<text x="85.6" y="703" fill="#3a3a3a" textLength="153.6">................</text>
+<text x="412" y="703" fill="#e8e8e8" textLength="163.2" text-anchor="end">Costa Rica, UTC-6</text>
+<text x="28" y="725" fill="#f5d800" textLength="67.2">Kernel:</text>
+<text x="104.8" y="725" fill="#3a3a3a" textLength="115.2">............</text>
+<text x="412" y="725" fill="#e8e8e8" textLength="182.4" text-anchor="end">fullstack 7.0-arch1</text>
+<text x="28" y="747" fill="#f5d800" textLength="67.2">Uptime:</text>
+<text x="104.8" y="747" fill="#3a3a3a" textLength="38.4">....</text>
+<text x="412" y="747" fill="#e8e8e8" textLength="259.2" text-anchor="end">20 years, 10 months, 4 days</text>
+<text x="28" y="769" fill="#f5d800" textLength="48">Role:</text>
+<text x="85.6" y="769" fill="#3a3a3a" textLength="201.6">.....................</text>
+<text x="412" y="769" fill="#e8e8e8" textLength="115.2" text-anchor="end">CTO @ Meddyg</text>
+<text x="28" y="791" fill="#f5d800" textLength="86.4">Studying:</text>
+<text x="124" y="791" fill="#3a3a3a" textLength="76.8">........</text>
+<text x="412" y="791" fill="#e8e8e8" textLength="201.6" text-anchor="end">Software Engineering,</text>
+<text x="412" y="813" fill="#e8e8e8" textLength="86.4" text-anchor="end">Fidélitas</text>
+<text x="28" y="835" fill="#f5d800" textLength="96">Listening:</text>
+<text x="133.6" y="835" fill="#3a3a3a" textLength="48">.....</text>
+<g class="band" style="animation-delay:0s"><text x="364" y="835" fill="#e8e8e8" textLength="86.4" text-anchor="end">♪ nirvana</text></g>
+<g class="band" style="animation-delay:5s"><text x="364" y="835" fill="#e8e8e8" textLength="57.6" text-anchor="end">♪ korn</text></g>
+<g class="band" style="animation-delay:10s"><text x="364" y="835" fill="#e8e8e8" textLength="124.8" text-anchor="end">♪ linkin park</text></g>
+<g class="band" style="animation-delay:15s"><text x="364" y="835" fill="#e8e8e8" textLength="105.6" text-anchor="end">♪ metallica</text></g>
+<g class="band" style="animation-delay:20s"><text x="364" y="835" fill="#e8e8e8" textLength="96" text-anchor="end">♪ slipknot</text></g>
+<g class="band" style="animation-delay:25s"><text x="364" y="835" fill="#e8e8e8" textLength="172.8" text-anchor="end">♪ system of a down</text></g>
+<g class="band" style="animation-delay:30s"><text x="364" y="835" fill="#e8e8e8" textLength="124.8" text-anchor="end">♪ limp bizkit</text></g>
+<g class="band" style="animation-delay:35s"><text x="364" y="835" fill="#e8e8e8" textLength="67.2" text-anchor="end">♪ queen</text></g>
+<g class="band" style="animation-delay:40s"><text x="364" y="835" fill="#e8e8e8" textLength="153.6" text-anchor="end">♪ arctic monkeys</text></g>
+<g class="eq" transform="translate(373.6 835)" fill="#e8e8e8"><rect x="1.5" y="-12" width="6.6" height="12"/><rect x="11.1" y="-12" width="6.6" height="12"/><rect x="20.7" y="-12" width="6.6" height="12"/><rect x="30.3" y="-12" width="6.6" height="12"/></g>
+<text x="28" y="879" fill="#e8e8e8" textLength="48">Reads</text>
+<line x1="85.6" x2="412" y1="874" y2="874" stroke="#222222" stroke-width="1.5"/>
+<text x="28" y="901" fill="#f5d800" textLength="105.6">Specs.Auth:</text>
+<text x="143.2" y="901" fill="#3a3a3a" textLength="28.8">...</text>
+<text x="412" y="901" fill="#e8e8e8" textLength="230.4" text-anchor="end">OAuth2 (all 7,000 RFCs),</text>
+<text x="412" y="923" fill="#e8e8e8" textLength="38.4" text-anchor="end">OIDC</text>
+<text x="28" y="945" fill="#f5d800" textLength="124.8">Specs.Health:</text>
+<text x="162.4" y="945" fill="#3a3a3a" textLength="19.2">..</text>
+<text x="412" y="945" fill="#e8e8e8" textLength="220.8" text-anchor="end">FHIR R5, SMART on FHIR,</text>
+<text x="412" y="967" fill="#e8e8e8" textLength="76.8" text-anchor="end">HL7, IHE</text>
+<text x="28" y="989" fill="#f5d800" textLength="134.4">Main language:</text>
+<text x="172" y="989" fill="#3a3a3a" textLength="134.4">..............</text>
+<text x="412" y="989" fill="#e8e8e8" textLength="96" text-anchor="end">TypeScript</text>
+<text x="28" y="1011" fill="#f5d800" textLength="57.6">Stack:</text>
+<text x="95.2" y="1011" fill="#3a3a3a" textLength="57.6">......</text>
+<text x="412" y="1011" fill="#e8e8e8" textLength="249.6" text-anchor="end">NestJS, React, PostgreSQL,</text>
+<text x="412" y="1033" fill="#e8e8e8" textLength="76.8" text-anchor="end">Keycloak</text>
+<text x="28" y="1055" fill="#f5d800" textLength="86.4">Learning:</text>
+<text x="124" y="1055" fill="#3a3a3a" textLength="240">.........................</text>
+<text x="412" y="1055" fill="#e8e8e8" textLength="38.4" text-anchor="end">Rust</text>
+<text x="28" y="1099" fill="#e8e8e8" textLength="57.6">GitHub</text>
+<line x1="95.2" x2="412" y1="1094" y2="1094" stroke="#222222" stroke-width="1.5"/>
+<text x="28" y="1121" fill="#f5d800" textLength="57.6">Repos:</text>
+<text x="95.2" y="1121" fill="#3a3a3a" textLength="288">..............................</text>
+<text x="412" y="1121" fill="#e8e8e8" textLength="19.2" text-anchor="end">20</text>
+<text x="28" y="1143" fill="#f5d800" textLength="57.6">Stars:</text>
+<text x="95.2" y="1143" fill="#3a3a3a" textLength="288">..............................</text>
+<text x="412" y="1143" fill="#e8e8e8" textLength="19.2" text-anchor="end">12</text>
+<text x="28" y="1165" fill="#f5d800" textLength="96">Followers:</text>
+<text x="133.6" y="1165" fill="#3a3a3a" textLength="249.6">..........................</text>
+<text x="412" y="1165" fill="#e8e8e8" textLength="19.2" text-anchor="end">12</text>
+<text x="28" y="1187" fill="#f5d800" textLength="134.4">Contributions:</text>
+<text x="172" y="1187" fill="#3a3a3a" textLength="19.2">..</text>
+<text x="412" y="1187" fill="#e8e8e8" textLength="211.2" text-anchor="end">3,340 in the last year</text>
+<g transform="translate(28 1209)" fill="#3fb950"><rect x="1.5" y="-1.75" width="4.25" height="1.75"/><rect x="8.75" y="-1.75" width="4.25" height="1.75"/><rect x="15.99" y="-3.5" width="4.25" height="3.5"/><rect x="23.24" y="-1.75" width="4.25" height="1.75"/><rect x="30.48" y="-1.75" width="4.25" height="1.75"/><rect x="37.73" y="-3.5" width="4.25" height="3.5"/><rect x="44.97" y="-1.5" width="4.25" height="1.5" fill="#3a3a3a"/><rect x="52.22" y="-3.5" width="4.25" height="3.5"/><rect x="59.46" y="-1.75" width="4.25" height="1.75"/><rect x="66.71" y="-1.75" width="4.25" height="1.75"/><rect x="73.95" y="-1.75" width="4.25" height="1.75"/><rect x="81.2" y="-1.75" width="4.25" height="1.75"/><rect x="88.44" y="-1.75" width="4.25" height="1.75"/><rect x="95.69" y="-3.5" width="4.25" height="3.5"/><rect x="102.93" y="-1.75" width="4.25" height="1.75"/><rect x="110.18" y="-3.5" width="4.25" height="3.5"/><rect x="117.42" y="-7" width="4.25" height="7"/><rect x="124.67" y="-5.25" width="4.25" height="5.25"/><rect x="131.92" y="-5.25" width="4.25" height="5.25"/><rect x="139.16" y="-3.5" width="4.25" height="3.5"/><rect x="146.41" y="-3.5" width="4.25" height="3.5"/><rect x="153.65" y="-7" width="4.25" height="7"/><rect x="160.9" y="-3.5" width="4.25" height="3.5"/><rect x="168.14" y="-3.5" width="4.25" height="3.5"/><rect x="175.39" y="-3.5" width="4.25" height="3.5"/><rect x="182.63" y="-5.25" width="4.25" height="5.25"/><rect x="189.88" y="-5.25" width="4.25" height="5.25"/><rect x="197.12" y="-7" width="4.25" height="7"/><rect x="204.37" y="-3.5" width="4.25" height="3.5"/><rect x="211.61" y="-5.25" width="4.25" height="5.25"/><rect x="218.86" y="-5.25" width="4.25" height="5.25"/><rect x="226.1" y="-7" width="4.25" height="7"/><rect x="233.35" y="-8.75" width="4.25" height="8.75"/><rect x="240.59" y="-7" width="4.25" height="7"/><rect x="247.84" y="-10.5" width="4.25" height="10.5"/><rect x="255.08" y="-7" width="4.25" height="7"/><rect x="262.33" y="-12.25" width="4.25" height="12.25"/><rect x="269.58" y="-8.75" width="4.25" height="8.75"/><rect x="276.82" y="-5.25" width="4.25" height="5.25"/><rect x="284.07" y="-5.25" width="4.25" height="5.25"/><rect x="291.31" y="-5.25" width="4.25" height="5.25"/><rect x="298.56" y="-5.25" width="4.25" height="5.25"/><rect x="305.8" y="-7" width="4.25" height="7"/><rect x="313.05" y="-7" width="4.25" height="7"/><rect x="320.29" y="-12.25" width="4.25" height="12.25"/><rect x="327.54" y="-10.5" width="4.25" height="10.5"/><rect x="334.78" y="-12.25" width="4.25" height="12.25"/><rect x="342.03" y="-12.25" width="4.25" height="12.25"/><rect x="349.27" y="-8.75" width="4.25" height="8.75"/><rect x="356.52" y="-14" width="4.25" height="14"/><rect x="363.76" y="-12.25" width="4.25" height="12.25"/><rect x="371.01" y="-5.25" width="4.25" height="5.25"/><rect x="378.25" y="-10.5" width="4.25" height="10.5"/></g>
+<text x="28" y="1231" fill="#f5d800" textLength="96">Last push:</text>
+<text x="133.6" y="1231" fill="#3a3a3a" textLength="115.2">............</text>
+<text x="412" y="1231" fill="#e8e8e8" textLength="153.6" text-anchor="end">fidechat, dec 16</text>
+<text x="28" y="1275" fill="#e8e8e8" textLength="67.2">Contact</text>
+<line x1="104.8" x2="412" y1="1270" y2="1270" stroke="#222222" stroke-width="1.5"/>
+<text x="28" y="1297" fill="#f5d800" textLength="57.6">Email:</text>
+<text x="95.2" y="1297" fill="#3a3a3a" textLength="163.2">.................</text>
+<text x="412" y="1297" fill="#e8e8e8" textLength="144" text-anchor="end">juan@meddyg.com</text>
+<text x="28" y="1319" fill="#f5d800" textLength="86.4">LinkedIn:</text>
+<text x="124" y="1319" fill="#3a3a3a" textLength="172.8">..................</text>
+<text x="412" y="1319" fill="#e8e8e8" textLength="105.6" text-anchor="end">in/juanescr</text>
+<text x="28" y="1341" fill="#f5d800" textLength="38.4">Web:</text>
+<text x="76" y="1341" fill="#3a3a3a" textLength="163.2">.................</text>
+<text x="412" y="1341" fill="#f5d800" textLength="163.2" text-anchor="end">juanes.meddyg.com</text>
+<rect x="28" y="1373" width="28.8" height="16" fill="#222222"/>
+<rect x="56.8" y="1373" width="28.8" height="16" fill="#3a3a3a"/>
+<rect x="85.6" y="1373" width="28.8" height="16" fill="#8a8a8a"/>
+<rect x="114.4" y="1373" width="28.8" height="16" fill="#b4b4b4"/>
+<rect x="143.2" y="1373" width="28.8" height="16" fill="#e8e8e8"/>
+<rect x="172" y="1373" width="28.8" height="16" fill="#f5d800"/>
+<rect x="200.8" y="1373" width="28.8" height="16" fill="#fdf5bf"/>
+<rect x="229.6" y="1373" width="28.8" height="16" fill="#3fb950"/>
+<filter id="glint" x="-150%" y="-50%" width="400%" height="200%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<text x="220" y="219" fill="#f5d800" textLength="19.2">-`</text>
+<text x="210.4" y="241" fill="#f5d800" textLength="9.6">.</text>
+<text x="239.2" y="241" fill="#f5d800" textLength="9.6">`</text>
+<g class="swap e1h1" style="--at:-8.36s"><text x="220" y="241" fill="#f5d800" textLength="9.6">o</text><text x="220" y="241" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e1h0" style="--at:-3.62s"><text x="229.6" y="241" fill="#f5d800" textLength="9.6">+</text><text x="229.6" y="241" fill="#3fb950" textLength="9.6">o</text></g>
+<text x="200.8" y="263" fill="#f5d800" textLength="9.6">`</text>
+<text x="239.2" y="263" fill="#f5d800" textLength="9.6">/</text>
+<g class="swap e2h2" style="--at:-7.85s"><text x="210.4" y="263" fill="#f5d800" textLength="9.6">o</text><text x="210.4" y="263" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e0h1" style="--at:-3.36s"><text x="220" y="263" fill="#f5d800" textLength="9.6">o</text><text x="220" y="263" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h1" style="--at:-13.43s"><text x="229.6" y="263" fill="#f5d800" textLength="9.6">o</text><text x="229.6" y="263" fill="#3fb950" textLength="9.6">s</text></g>
+<text x="191.2" y="285" fill="#f5d800" textLength="9.6">`</text>
+<text x="248.8" y="285" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e0h2" style="--at:-0.95s"><text x="200.8" y="285" fill="#f5d800" textLength="9.6">+</text><text x="200.8" y="285" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-3.53s"><text x="210.4" y="285" fill="#f5d800" textLength="9.6">o</text><text x="210.4" y="285" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e0h2" style="--at:-3.55s"><text x="220" y="285" fill="#f5d800" textLength="9.6">o</text><text x="220" y="285" fill="#3fb950" textLength="9.6">+</text></g>
+<g class="swap e0h1" style="--at:-4.56s"><text x="229.6" y="285" fill="#f5d800" textLength="9.6">o</text><text x="229.6" y="285" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e0h1" style="--at:-2.82s"><text x="239.2" y="285" fill="#f5d800" textLength="9.6">o</text><text x="239.2" y="285" fill="#ff5a4f" textLength="9.6">+</text></g>
+<text x="181.6" y="307" fill="#f5d800" textLength="9.6">`</text>
+<text x="258.4" y="307" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e1h2" style="--at:-3.36s"><text x="191.2" y="307" fill="#f5d800" textLength="9.6">+</text><text x="191.2" y="307" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-3.58s"><text x="200.8" y="307" fill="#f5d800" textLength="9.6">o</text><text x="200.8" y="307" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e0h0" style="--at:-3.42s"><text x="210.4" y="307" fill="#f5d800" textLength="9.6">o</text><text x="210.4" y="307" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h2" style="--at:-8.39s"><text x="220" y="307" fill="#f5d800" textLength="9.6">o</text><text x="220" y="307" fill="#3fb950" textLength="9.6">+</text></g>
+<g class="swap e0h2" style="--at:-2.1s"><text x="229.6" y="307" fill="#f5d800" textLength="9.6">o</text><text x="229.6" y="307" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e2h1" style="--at:-3.2s"><text x="239.2" y="307" fill="#f5d800" textLength="9.6">o</text><text x="239.2" y="307" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h2" style="--at:-7.6s"><text x="248.8" y="307" fill="#f5d800" textLength="9.6">o</text><text x="248.8" y="307" fill="#3fb950" textLength="9.6">s</text></g>
+<text x="181.6" y="329" fill="#f5d800" textLength="9.6">-</text>
+<text x="268" y="329" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e1h2" style="--at:-2.16s"><text x="191.2" y="329" fill="#f5d800" textLength="9.6">+</text><text x="191.2" y="329" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-3.7s"><text x="200.8" y="329" fill="#f5d800" textLength="9.6">o</text><text x="200.8" y="329" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e1h0" style="--at:-4.95s"><text x="210.4" y="329" fill="#f5d800" textLength="9.6">o</text><text x="210.4" y="329" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e0h0" style="--at:-1.51s"><text x="220" y="329" fill="#f5d800" textLength="9.6">o</text><text x="220" y="329" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e0h2" style="--at:-2.51s"><text x="229.6" y="329" fill="#f5d800" textLength="9.6">o</text><text x="229.6" y="329" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e0h2" style="--at:-2.99s"><text x="239.2" y="329" fill="#f5d800" textLength="9.6">o</text><text x="239.2" y="329" fill="#3fb950" textLength="9.6">+</text></g>
+<g class="swap e1h2" style="--at:-8.55s"><text x="248.8" y="329" fill="#f5d800" textLength="9.6">o</text><text x="248.8" y="329" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e1h0" style="--at:-7.98s"><text x="258.4" y="329" fill="#f5d800" textLength="9.6">+</text><text x="258.4" y="329" fill="#ff5a4f" textLength="9.6">o</text></g>
+<text x="162.4" y="351" fill="#f5d800" textLength="48">`/:-:</text>
+<text x="277.6" y="351" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e2h1" style="--at:-8.33s"><text x="210.4" y="351" fill="#f5d800" textLength="9.6">+</text><text x="210.4" y="351" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-13.52s"><text x="220" y="351" fill="#f5d800" textLength="9.6">+</text><text x="220" y="351" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-8.08s"><text x="229.6" y="351" fill="#f5d800" textLength="9.6">o</text><text x="229.6" y="351" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e0h1" style="--at:-3.27s"><text x="239.2" y="351" fill="#f5d800" textLength="9.6">o</text><text x="239.2" y="351" fill="#3fb950" textLength="9.6">+</text></g>
+<g class="swap e1h2" style="--at:-8.13s"><text x="248.8" y="351" fill="#f5d800" textLength="9.6">o</text><text x="248.8" y="351" fill="#fdf5bf" textLength="9.6">s</text></g>
+<g class="swap e2h2" style="--at:-12.88s"><text x="258.4" y="351" fill="#f5d800" textLength="9.6">o</text><text x="258.4" y="351" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e0h0" style="--at:-3.03s"><text x="268" y="351" fill="#f5d800" textLength="9.6">+</text><text x="268" y="351" fill="#3fb950" textLength="9.6">o</text></g>
+<text x="152.8" y="373" fill="#f5d800" textLength="19.2">`/</text>
+<text x="210.4" y="373" fill="#f5d800" textLength="9.6">/</text>
+<text x="287.2" y="373" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e0h1" style="--at:-4.11s"><text x="172" y="373" fill="#f5d800" textLength="9.6">+</text><text x="172" y="373" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-8.83s"><text x="181.6" y="373" fill="#f5d800" textLength="9.6">+</text><text x="181.6" y="373" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-2.06s"><text x="191.2" y="373" fill="#f5d800" textLength="9.6">+</text><text x="191.2" y="373" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-1.44s"><text x="200.8" y="373" fill="#f5d800" textLength="9.6">+</text><text x="200.8" y="373" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-1.11s"><text x="220" y="373" fill="#f5d800" textLength="9.6">+</text><text x="220" y="373" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-5.97s"><text x="229.6" y="373" fill="#f5d800" textLength="9.6">+</text><text x="229.6" y="373" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-3.05s"><text x="239.2" y="373" fill="#f5d800" textLength="9.6">+</text><text x="239.2" y="373" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-7.43s"><text x="248.8" y="373" fill="#f5d800" textLength="9.6">+</text><text x="248.8" y="373" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-3.89s"><text x="258.4" y="373" fill="#f5d800" textLength="9.6">+</text><text x="258.4" y="373" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-1.2s"><text x="268" y="373" fill="#f5d800" textLength="9.6">+</text><text x="268" y="373" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-7.76s"><text x="277.6" y="373" fill="#f5d800" textLength="9.6">+</text><text x="277.6" y="373" fill="#ff5a4f" textLength="9.6">o</text></g>
+<text x="143.2" y="395" fill="#f5d800" textLength="19.2">`/</text>
+<text x="296.8" y="395" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e1h2" style="--at:-0.66s"><text x="162.4" y="395" fill="#f5d800" textLength="9.6">+</text><text x="162.4" y="395" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-3.72s"><text x="172" y="395" fill="#f5d800" textLength="9.6">+</text><text x="172" y="395" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-3.4s"><text x="181.6" y="395" fill="#f5d800" textLength="9.6">+</text><text x="181.6" y="395" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-7.17s"><text x="191.2" y="395" fill="#f5d800" textLength="9.6">+</text><text x="191.2" y="395" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-13.03s"><text x="200.8" y="395" fill="#f5d800" textLength="9.6">+</text><text x="200.8" y="395" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-2.81s"><text x="210.4" y="395" fill="#f5d800" textLength="9.6">+</text><text x="210.4" y="395" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-3.24s"><text x="220" y="395" fill="#f5d800" textLength="9.6">+</text><text x="220" y="395" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-7.76s"><text x="229.6" y="395" fill="#f5d800" textLength="9.6">+</text><text x="229.6" y="395" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-2.88s"><text x="239.2" y="395" fill="#f5d800" textLength="9.6">+</text><text x="239.2" y="395" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-3.35s"><text x="248.8" y="395" fill="#f5d800" textLength="9.6">+</text><text x="248.8" y="395" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-7.18s"><text x="258.4" y="395" fill="#f5d800" textLength="9.6">+</text><text x="258.4" y="395" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-7.09s"><text x="268" y="395" fill="#f5d800" textLength="9.6">+</text><text x="268" y="395" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-2.42s"><text x="277.6" y="395" fill="#f5d800" textLength="9.6">+</text><text x="277.6" y="395" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-7.59s"><text x="287.2" y="395" fill="#f5d800" textLength="9.6">+</text><text x="287.2" y="395" fill="#fdf5bf" textLength="9.6">o</text></g>
+<text x="133.6" y="417" fill="#f5d800" textLength="19.2">`/</text>
+<text x="306.4" y="417" fill="#f5d800" textLength="19.2">/`</text>
+<g class="swap e0h2" style="--at:-3.98s"><text x="152.8" y="417" fill="#f5d800" textLength="9.6">+</text><text x="152.8" y="417" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-0.31s"><text x="162.4" y="417" fill="#f5d800" textLength="9.6">+</text><text x="162.4" y="417" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-3.61s"><text x="172" y="417" fill="#f5d800" textLength="9.6">+</text><text x="172" y="417" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-9.1s"><text x="181.6" y="417" fill="#f5d800" textLength="9.6">o</text><text x="181.6" y="417" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h0" style="--at:-13.51s"><text x="191.2" y="417" fill="#f5d800" textLength="9.6">o</text><text x="191.2" y="417" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e1h1" style="--at:-0.17s"><text x="200.8" y="417" fill="#f5d800" textLength="9.6">o</text><text x="200.8" y="417" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e1h1" style="--at:-4.54s"><text x="210.4" y="417" fill="#f5d800" textLength="9.6">o</text><text x="210.4" y="417" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h2" style="--at:-8.08s"><text x="220" y="417" fill="#f5d800" textLength="9.6">o</text><text x="220" y="417" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e1h0" style="--at:-8.01s"><text x="229.6" y="417" fill="#f5d800" textLength="9.6">o</text><text x="229.6" y="417" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e2h2" style="--at:-3.01s"><text x="239.2" y="417" fill="#f5d800" textLength="9.6">o</text><text x="239.2" y="417" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e0h2" style="--at:-4.16s"><text x="248.8" y="417" fill="#f5d800" textLength="9.6">o</text><text x="248.8" y="417" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e2h1" style="--at:-7.69s"><text x="258.4" y="417" fill="#f5d800" textLength="9.6">o</text><text x="258.4" y="417" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e2h2" style="--at:-1.19s"><text x="268" y="417" fill="#f5d800" textLength="9.6">o</text><text x="268" y="417" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h2" style="--at:-2.61s"><text x="277.6" y="417" fill="#f5d800" textLength="9.6">o</text><text x="277.6" y="417" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e1h2" style="--at:-1.54s"><text x="287.2" y="417" fill="#f5d800" textLength="9.6">o</text><text x="287.2" y="417" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e1h1" style="--at:-9.74s"><text x="296.8" y="417" fill="#f5d800" textLength="9.6">o</text><text x="296.8" y="417" fill="#ff5a4f" textLength="9.6">s</text></g>
+<text x="124" y="439" fill="#f5d800" textLength="19.2">./</text>
+<text x="325.6" y="439" fill="#f5d800" textLength="9.6">`</text>
+<g class="swap e2h0" style="--at:-4.12s"><text x="143.2" y="439" fill="#f5d800" textLength="9.6">o</text><text x="143.2" y="439" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e0h0" style="--at:-3.88s"><text x="152.8" y="439" fill="#f5d800" textLength="9.6">o</text><text x="152.8" y="439" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e1h2" style="--at:-3.9s"><text x="162.4" y="439" fill="#f5d800" textLength="9.6">o</text><text x="162.4" y="439" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e0h2" style="--at:-2.63s"><text x="172" y="439" fill="#f5d800" textLength="9.6">s</text><text x="172" y="439" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-11.24s"><text x="181.6" y="439" fill="#f5d800" textLength="9.6">s</text><text x="181.6" y="439" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-8.44s"><text x="191.2" y="439" fill="#f5d800" textLength="9.6">s</text><text x="191.2" y="439" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-3s"><text x="200.8" y="439" fill="#f5d800" textLength="9.6">s</text><text x="200.8" y="439" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-3.03s"><text x="210.4" y="439" fill="#f5d800" textLength="9.6">o</text><text x="210.4" y="439" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e2h1" style="--at:-11.56s"><text x="220" y="439" fill="#f5d800" textLength="9.6">+</text><text x="220" y="439" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-6.1s"><text x="229.6" y="439" fill="#f5d800" textLength="9.6">+</text><text x="229.6" y="439" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-2.75s"><text x="239.2" y="439" fill="#f5d800" textLength="9.6">o</text><text x="239.2" y="439" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e1h0" style="--at:-7.64s"><text x="248.8" y="439" fill="#f5d800" textLength="9.6">s</text><text x="248.8" y="439" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-2.75s"><text x="258.4" y="439" fill="#f5d800" textLength="9.6">s</text><text x="258.4" y="439" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-8.94s"><text x="268" y="439" fill="#f5d800" textLength="9.6">s</text><text x="268" y="439" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-11.77s"><text x="277.6" y="439" fill="#f5d800" textLength="9.6">s</text><text x="277.6" y="439" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-6.3s"><text x="287.2" y="439" fill="#f5d800" textLength="9.6">s</text><text x="287.2" y="439" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.84s"><text x="296.8" y="439" fill="#f5d800" textLength="9.6">s</text><text x="296.8" y="439" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-2.63s"><text x="306.4" y="439" fill="#f5d800" textLength="9.6">o</text><text x="306.4" y="439" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e0h1" style="--at:-2.03s"><text x="316" y="439" fill="#f5d800" textLength="9.6">+</text><text x="316" y="439" fill="#3fb950" textLength="9.6">o</text></g>
+<text x="114.4" y="461" fill="#f5d800" textLength="9.6">.</text>
+<text x="200.8" y="461" fill="#f5d800" textLength="57.6">-````/</text>
+<text x="335.2" y="461" fill="#f5d800" textLength="9.6">`</text>
+<g class="swap e1h1" style="--at:-2.73s"><text x="124" y="461" fill="#f5d800" textLength="9.6">o</text><text x="124" y="461" fill="#fdf5bf" textLength="9.6">s</text></g>
+<g class="swap e1h1" style="--at:-3.95s"><text x="133.6" y="461" fill="#f5d800" textLength="9.6">o</text><text x="133.6" y="461" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e1h2" style="--at:-0.49s"><text x="143.2" y="461" fill="#f5d800" textLength="9.6">s</text><text x="143.2" y="461" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-3.77s"><text x="152.8" y="461" fill="#f5d800" textLength="9.6">s</text><text x="152.8" y="461" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-0.97s"><text x="162.4" y="461" fill="#f5d800" textLength="9.6">s</text><text x="162.4" y="461" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-3.17s"><text x="172" y="461" fill="#f5d800" textLength="9.6">s</text><text x="172" y="461" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-2.37s"><text x="181.6" y="461" fill="#f5d800" textLength="9.6">s</text><text x="181.6" y="461" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-5.96s"><text x="191.2" y="461" fill="#f5d800" textLength="9.6">o</text><text x="191.2" y="461" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e1h1" style="--at:-2.37s"><text x="258.4" y="461" fill="#f5d800" textLength="9.6">o</text><text x="258.4" y="461" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e0h2" style="--at:-3.77s"><text x="268" y="461" fill="#f5d800" textLength="9.6">s</text><text x="268" y="461" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-6.19s"><text x="277.6" y="461" fill="#f5d800" textLength="9.6">s</text><text x="277.6" y="461" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-12.3s"><text x="287.2" y="461" fill="#f5d800" textLength="9.6">s</text><text x="287.2" y="461" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-0.04s"><text x="296.8" y="461" fill="#f5d800" textLength="9.6">s</text><text x="296.8" y="461" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.82s"><text x="306.4" y="461" fill="#f5d800" textLength="9.6">s</text><text x="306.4" y="461" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-1.53s"><text x="316" y="461" fill="#f5d800" textLength="9.6">s</text><text x="316" y="461" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-1.42s"><text x="325.6" y="461" fill="#f5d800" textLength="9.6">+</text><text x="325.6" y="461" fill="#fdf5bf" textLength="9.6">o</text></g>
+<text x="104.8" y="483" fill="#f5d800" textLength="9.6">-</text>
+<text x="191.2" y="483" fill="#f5d800" textLength="9.6">.</text>
+<text x="258.4" y="483" fill="#f5d800" textLength="9.6">:</text>
+<text x="344.8" y="483" fill="#f5d800" textLength="9.6">.</text>
+<g class="swap e1h2" style="--at:-4.63s"><text x="114.4" y="483" fill="#f5d800" textLength="9.6">o</text><text x="114.4" y="483" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e1h2" style="--at:-4.28s"><text x="124" y="483" fill="#f5d800" textLength="9.6">s</text><text x="124" y="483" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.77s"><text x="133.6" y="483" fill="#f5d800" textLength="9.6">s</text><text x="133.6" y="483" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.81s"><text x="143.2" y="483" fill="#f5d800" textLength="9.6">s</text><text x="143.2" y="483" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-6.57s"><text x="152.8" y="483" fill="#f5d800" textLength="9.6">s</text><text x="152.8" y="483" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-0.31s"><text x="162.4" y="483" fill="#f5d800" textLength="9.6">s</text><text x="162.4" y="483" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-3.48s"><text x="172" y="483" fill="#f5d800" textLength="9.6">s</text><text x="172" y="483" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-4.02s"><text x="181.6" y="483" fill="#f5d800" textLength="9.6">o</text><text x="181.6" y="483" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e1h0" style="--at:-7.01s"><text x="268" y="483" fill="#f5d800" textLength="9.6">s</text><text x="268" y="483" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-2.81s"><text x="277.6" y="483" fill="#f5d800" textLength="9.6">s</text><text x="277.6" y="483" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-1.92s"><text x="287.2" y="483" fill="#f5d800" textLength="9.6">s</text><text x="287.2" y="483" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-5.48s"><text x="296.8" y="483" fill="#f5d800" textLength="9.6">s</text><text x="296.8" y="483" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-8.85s"><text x="306.4" y="483" fill="#f5d800" textLength="9.6">s</text><text x="306.4" y="483" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-3.51s"><text x="316" y="483" fill="#f5d800" textLength="9.6">s</text><text x="316" y="483" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-0.95s"><text x="325.6" y="483" fill="#f5d800" textLength="9.6">s</text><text x="325.6" y="483" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-1.04s"><text x="335.2" y="483" fill="#f5d800" textLength="9.6">o</text><text x="335.2" y="483" fill="#ff5a4f" textLength="9.6">+</text></g>
+<text x="95.2" y="505" fill="#f5d800" textLength="9.6">:</text>
+<text x="181.6" y="505" fill="#f5d800" textLength="9.6">/</text>
+<text x="354.4" y="505" fill="#f5d800" textLength="9.6">.</text>
+<g class="swap e0h1" style="--at:-4.8s"><text x="104.8" y="505" fill="#f5d800" textLength="9.6">o</text><text x="104.8" y="505" fill="#3fb950" textLength="9.6">s</text></g>
+<g class="swap e1h2" style="--at:-2.88s"><text x="114.4" y="505" fill="#f5d800" textLength="9.6">s</text><text x="114.4" y="505" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-4.01s"><text x="124" y="505" fill="#f5d800" textLength="9.6">s</text><text x="124" y="505" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-3.64s"><text x="133.6" y="505" fill="#f5d800" textLength="9.6">s</text><text x="133.6" y="505" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-3.7s"><text x="143.2" y="505" fill="#f5d800" textLength="9.6">s</text><text x="143.2" y="505" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-0.81s"><text x="152.8" y="505" fill="#f5d800" textLength="9.6">s</text><text x="152.8" y="505" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h2" style="--at:-1.16s"><text x="162.4" y="505" fill="#f5d800" textLength="9.6">s</text><text x="162.4" y="505" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-3.15s"><text x="172" y="505" fill="#f5d800" textLength="9.6">s</text><text x="172" y="505" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-11.53s"><text x="268" y="505" fill="#f5d800" textLength="9.6">o</text><text x="268" y="505" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e0h2" style="--at:-2.23s"><text x="277.6" y="505" fill="#f5d800" textLength="9.6">s</text><text x="277.6" y="505" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-9.21s"><text x="287.2" y="505" fill="#f5d800" textLength="9.6">s</text><text x="287.2" y="505" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-6.44s"><text x="296.8" y="505" fill="#f5d800" textLength="9.6">s</text><text x="296.8" y="505" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-6s"><text x="306.4" y="505" fill="#f5d800" textLength="9.6">s</text><text x="306.4" y="505" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-6.5s"><text x="316" y="505" fill="#f5d800" textLength="9.6">o</text><text x="316" y="505" fill="#fdf5bf" textLength="9.6">s</text></g>
+<g class="swap e2h2" style="--at:-7.97s"><text x="325.6" y="505" fill="#f5d800" textLength="9.6">+</text><text x="325.6" y="505" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-2.48s"><text x="335.2" y="505" fill="#f5d800" textLength="9.6">+</text><text x="335.2" y="505" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-10.99s"><text x="344.8" y="505" fill="#f5d800" textLength="9.6">+</text><text x="344.8" y="505" fill="#fdf5bf" textLength="9.6">o</text></g>
+<text x="85.6" y="527" fill="#f5d800" textLength="9.6">/</text>
+<text x="181.6" y="527" fill="#f5d800" textLength="9.6">/</text>
+<text x="344.8" y="527" fill="#f5d800" textLength="19.2">/-</text>
+<g class="swap e2h2" style="--at:-9.55s"><text x="95.2" y="527" fill="#f5d800" textLength="9.6">o</text><text x="95.2" y="527" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e1h0" style="--at:-8.78s"><text x="104.8" y="527" fill="#f5d800" textLength="9.6">s</text><text x="104.8" y="527" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-13.24s"><text x="114.4" y="527" fill="#f5d800" textLength="9.6">s</text><text x="114.4" y="527" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-8.47s"><text x="124" y="527" fill="#f5d800" textLength="9.6">s</text><text x="124" y="527" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-3.18s"><text x="133.6" y="527" fill="#f5d800" textLength="9.6">s</text><text x="133.6" y="527" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-8.9s"><text x="143.2" y="527" fill="#f5d800" textLength="9.6">s</text><text x="143.2" y="527" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-3.53s"><text x="152.8" y="527" fill="#f5d800" textLength="9.6">s</text><text x="152.8" y="527" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-1.99s"><text x="162.4" y="527" fill="#f5d800" textLength="9.6">s</text><text x="162.4" y="527" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-8.37s"><text x="172" y="527" fill="#f5d800" textLength="9.6">s</text><text x="172" y="527" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h2" style="--at:-3.77s"><text x="268" y="527" fill="#f5d800" textLength="9.6">+</text><text x="268" y="527" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-4.28s"><text x="277.6" y="527" fill="#f5d800" textLength="9.6">s</text><text x="277.6" y="527" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-9.55s"><text x="287.2" y="527" fill="#f5d800" textLength="9.6">s</text><text x="287.2" y="527" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-1s"><text x="296.8" y="527" fill="#f5d800" textLength="9.6">s</text><text x="296.8" y="527" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h1" style="--at:-0.58s"><text x="306.4" y="527" fill="#f5d800" textLength="9.6">s</text><text x="306.4" y="527" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.4s"><text x="316" y="527" fill="#f5d800" textLength="9.6">o</text><text x="316" y="527" fill="#fdf5bf" textLength="9.6">s</text></g>
+<g class="swap e0h2" style="--at:-0.93s"><text x="325.6" y="527" fill="#f5d800" textLength="9.6">o</text><text x="325.6" y="527" fill="#ff5a4f" textLength="9.6">+</text></g>
+<g class="swap e1h1" style="--at:-6.54s"><text x="335.2" y="527" fill="#f5d800" textLength="9.6">o</text><text x="335.2" y="527" fill="#3fb950" textLength="9.6">+</text></g>
+<text x="66.4" y="549" fill="#f5d800" textLength="19.2">`/</text>
+<text x="162.4" y="549" fill="#f5d800" textLength="28.8">/:-</text>
+<text x="268" y="549" fill="#f5d800" textLength="28.8">-:/</text>
+<text x="373.6" y="549" fill="#f5d800" textLength="9.6">-</text>
+<g class="swap e2h2" style="--at:-9.84s"><text x="85.6" y="549" fill="#f5d800" textLength="9.6">o</text><text x="85.6" y="549" fill="#fdf5bf" textLength="9.6">+</text></g>
+<g class="swap e0h0" style="--at:-0.64s"><text x="95.2" y="549" fill="#f5d800" textLength="9.6">s</text><text x="95.2" y="549" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-1.48s"><text x="104.8" y="549" fill="#f5d800" textLength="9.6">s</text><text x="104.8" y="549" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-6.47s"><text x="114.4" y="549" fill="#f5d800" textLength="9.6">s</text><text x="114.4" y="549" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-13.71s"><text x="124" y="549" fill="#f5d800" textLength="9.6">s</text><text x="124" y="549" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-4.44s"><text x="133.6" y="549" fill="#f5d800" textLength="9.6">s</text><text x="133.6" y="549" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-8.68s"><text x="143.2" y="549" fill="#f5d800" textLength="9.6">o</text><text x="143.2" y="549" fill="#fdf5bf" textLength="9.6">s</text></g>
+<g class="swap e1h1" style="--at:-7.55s"><text x="152.8" y="549" fill="#f5d800" textLength="9.6">+</text><text x="152.8" y="549" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-0.74s"><text x="296.8" y="549" fill="#f5d800" textLength="9.6">+</text><text x="296.8" y="549" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-0.87s"><text x="306.4" y="549" fill="#f5d800" textLength="9.6">o</text><text x="306.4" y="549" fill="#fdf5bf" textLength="9.6">s</text></g>
+<g class="swap e0h2" style="--at:-1.09s"><text x="316" y="549" fill="#f5d800" textLength="9.6">s</text><text x="316" y="549" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-0.85s"><text x="325.6" y="549" fill="#f5d800" textLength="9.6">s</text><text x="325.6" y="549" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h1" style="--at:-5.89s"><text x="335.2" y="549" fill="#f5d800" textLength="9.6">s</text><text x="335.2" y="549" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-14.24s"><text x="344.8" y="549" fill="#f5d800" textLength="9.6">s</text><text x="344.8" y="549" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-1.49s"><text x="354.4" y="549" fill="#f5d800" textLength="9.6">o</text><text x="354.4" y="549" fill="#3fb950" textLength="9.6">+</text></g>
+<g class="swap e1h2" style="--at:-9.84s"><text x="364" y="549" fill="#f5d800" textLength="9.6">+</text><text x="364" y="549" fill="#fdf5bf" textLength="9.6">o</text></g>
+<text x="56.8" y="571" fill="#f5d800" textLength="9.6">`</text>
+<text x="114.4" y="571" fill="#f5d800" textLength="28.8">:-`</text>
+<text x="306.4" y="571" fill="#f5d800" textLength="38.4">`.-/</text>
+<text x="383.2" y="571" fill="#f5d800" textLength="9.6">:</text>
+<g class="swap e0h1" style="--at:-4.28s"><text x="66.4" y="571" fill="#f5d800" textLength="9.6">+</text><text x="66.4" y="571" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-4.75s"><text x="76" y="571" fill="#f5d800" textLength="9.6">s</text><text x="76" y="571" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e0h1" style="--at:-3.57s"><text x="85.6" y="571" fill="#f5d800" textLength="9.6">s</text><text x="85.6" y="571" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.8s"><text x="95.2" y="571" fill="#f5d800" textLength="9.6">o</text><text x="95.2" y="571" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e2h1" style="--at:-13.89s"><text x="104.8" y="571" fill="#f5d800" textLength="9.6">+</text><text x="104.8" y="571" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e2h0" style="--at:-8.24s"><text x="344.8" y="571" fill="#f5d800" textLength="9.6">+</text><text x="344.8" y="571" fill="#fdf5bf" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-1.54s"><text x="354.4" y="571" fill="#f5d800" textLength="9.6">o</text><text x="354.4" y="571" fill="#ff5a4f" textLength="9.6">s</text></g>
+<g class="swap e0h0" style="--at:-0.25s"><text x="364" y="571" fill="#f5d800" textLength="9.6">s</text><text x="364" y="571" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h0" style="--at:-1.34s"><text x="373.6" y="571" fill="#f5d800" textLength="9.6">o</text><text x="373.6" y="571" fill="#fdf5bf" textLength="9.6">+</text></g>
+<text x="47.2" y="593" fill="#f5d800" textLength="9.6">`</text>
+<text x="76" y="593" fill="#f5d800" textLength="19.2">:.</text>
+<text x="354.4" y="593" fill="#f5d800" textLength="28.8">`-/</text>
+<text x="392.8" y="593" fill="#f5d800" textLength="9.6">/</text>
+<g class="swap e0h0" style="--at:-4.49s"><text x="56.8" y="593" fill="#f5d800" textLength="9.6">+</text><text x="56.8" y="593" fill="#ff5a4f" textLength="9.6">o</text></g>
+<g class="swap e0h0" style="--at:-0.33s"><text x="66.4" y="593" fill="#f5d800" textLength="9.6">+</text><text x="66.4" y="593" fill="#3fb950" textLength="9.6">o</text></g>
+<g class="swap e1h2" style="--at:-5.07s"><text x="383.2" y="593" fill="#f5d800" textLength="9.6">+</text><text x="383.2" y="593" fill="#fdf5bf" textLength="9.6">o</text></g>
+<text x="47.2" y="615" fill="#f5d800" textLength="19.2">.`</text>
+<text x="383.2" y="615" fill="#f5d800" textLength="19.2">`/</text>
+<g transform="translate(224.8 192)"><radialGradient id="halo"><stop stop-color="#f5d800" stop-opacity="0.6"/><stop offset="1" stop-color="#f5d800" stop-opacity="0"/></radialGradient><circle class="halo" r="22" fill="url(#halo)"/><path d="M0 -8.5L2.17 -2.99L8.08 -2.63L3.52 1.14L5 6.88L0 3.7L-5 6.88L-3.52 1.14L-8.08 -2.63L-2.17 -2.99Z" fill="#fdf5bf"/></g>
+</g>
+<rect class="typing-first" x="200.8" y="28" width="86.4" height="22" fill="#0a0a0a"/>
+<text x="200.8" y="43" fill="#f5d800" textLength="9.6" class="caret-first">_</text>
+<rect class="printing-first" x="18" y="50" width="404" height="66" fill="#0a0a0a"/>
+<rect class="typing" x="200.8" y="94" width="86.4" height="22" fill="#0a0a0a"/>
+<text x="200.8" y="109" fill="#f5d800" textLength="9.6" class="caret">_</text>
+<rect class="printing" x="18" y="116" width="404" height="1276" fill="#0a0a0a"/>
+<svg class="snow" y="-46" width="440" height="46" style="--falls:230px" fill="none" stroke-linecap="round">
+<g class="sway" stroke-opacity="0.45" stroke-width="2.4" style="--sway:5px;animation-delay:0s">
+<path class="fall" style="animation-duration:13.53s" d="M125.32 98.36h.01M125.32 -131.64h.01M116.15 10.95h.01M116.15 -219.05h.01M317.73 55.09h.01M317.73 -174.91h.01M387.78 213.63h.01M387.78 -16.37h.01M35.46 66.61h.01M35.46 -163.39h.01M241.5 46.76h.01M241.5 -183.24h.01M283.99 221.75h.01M283.99 -8.25h.01M183.22 83.34h.01M183.22 -146.66h.01M384.17 105.46h.01M384.17 -124.54h.01M376.1 213.98h.01M376.1 -16.02h.01M333.22 76.4h.01M333.22 -153.6h.01M343 24.27h.01M343 -205.73h.01"/>
+<path class="fall" style="animation-duration:11.5s" d="M302.46 19.96h.01M302.46 -210.04h.01M94.07 159.53h.01M94.07 -70.47h.01M327.03 63.64h.01M327.03 -166.36h.01M122.39 31.07h.01M122.39 -198.93h.01M165.98 52.29h.01M165.98 -177.71h.01M274.04 227.77h.01M274.04 -2.23h.01M67.02 81.62h.01M67.02 -148.38h.01M70.35 78.27h.01M70.35 -151.73h.01M49.36 22.03h.01M49.36 -207.97h.01M358.71 57.63h.01M358.71 -172.37h.01M256.99 107.9h.01M256.99 -122.1h.01M118.08 66.48h.01M118.08 -163.52h.01"/>
+<path class="fall" style="animation-duration:10s" d="M326.28 58.72h.01M326.28 -171.28h.01M138.56 188.24h.01M138.56 -41.76h.01M38.42 148.27h.01M38.42 -81.73h.01M94.35 18.66h.01M94.35 -211.34h.01M365.24 70.08h.01M365.24 -159.92h.01M395.35 134.62h.01M395.35 -95.38h.01M403.77 154.42h.01M403.77 -75.58h.01M155.51 69.83h.01M155.51 -160.17h.01M360.2 90.84h.01M360.2 -139.16h.01M109.46 195.71h.01M109.46 -34.29h.01M401.92 226.29h.01M401.92 -3.71h.01M145.47 202.6h.01M145.47 -27.4h.01"/>
+</g>
+<g class="sway" stroke-opacity="0.8" stroke-width="2.4" style="--sway:9px;animation-delay:-0.93s">
+<path class="fall" style="animation-duration:9.33s" d="M131.39 106.39h.01M131.39 -123.61h.01M59.45 42.08h.01M59.45 -187.92h.01M18.87 74.07h.01M18.87 -155.93h.01M43.63 25.22h.01M43.63 -204.78h.01M31.05 184.71h.01M31.05 -45.29h.01M310.2 2.5h.01M310.2 -227.5h.01M86.35 78.81h.01M86.35 -151.19h.01"/>
+<path class="fall" style="animation-duration:7.93s" d="M56.42 200.35h.01M56.42 -29.65h.01M53.73 29.75h.01M53.73 -200.25h.01M64.64 21.98h.01M64.64 -208.02h.01M386.77 81.12h.01M386.77 -148.88h.01M342.15 10.11h.01M342.15 -219.89h.01M65.57 8.12h.01M65.57 -221.88h.01M388.28 73.26h.01M388.28 -156.74h.01"/>
+<path class="fall" style="animation-duration:6.9s" d="M379.18 200.42h.01M379.18 -29.58h.01M408.6 184.19h.01M408.6 -45.81h.01M143.56 78.66h.01M143.56 -151.34h.01M128.17 87.01h.01M128.17 -142.99h.01M348.91 6.37h.01M348.91 -223.63h.01M290.94 103.14h.01M290.94 -126.86h.01M348.94 50.03h.01M348.94 -179.97h.01"/>
+</g>
+<g class="sway" stroke-opacity="0.5" stroke-width="1.2" style="--sway:11px;animation-delay:-1.85s">
+<path class="fall" style="animation-duration:7.96s" d="M374.8 138.78v8m-3.5-6 7 4m0-4-7 4M374.8 -91.22v8m-3.5-6 7 4m0-4-7 4M396.83 171.18v8m-3.5-6 7 4m0-4-7 4M396.83 -58.82v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:6.76s" d="M274.68 29.02v8m-3.5-6 7 4m0-4-7 4M274.68 -200.98v8m-3.5-6 7 4m0-4-7 4M107.45 224.53v8m-3.5-6 7 4m0-4-7 4M107.45 -5.47v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:5.88s" d="M302.5 175.25v8m-3.5-6 7 4m0-4-7 4M302.5 -54.75v8m-3.5-6 7 4m0-4-7 4M27.31 145.42v8m-3.5-6 7 4m0-4-7 4M27.31 -84.58v8m-3.5-6 7 4m0-4-7 4"/>
+</g>
+<g class="sway" stroke-opacity="1" stroke-width="1.2" style="--sway:15px;animation-delay:-2.78s">
+<path class="fall" style="animation-duration:6.15s" d="M106.11 34.54v8m-3.5-6 7 4m0-4-7 4M106.11 -195.46v8m-3.5-6 7 4m0-4-7 4M67.33 225.03v8m-3.5-6 7 4m0-4-7 4M67.33 -4.97v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:5.23s" d="M362.39 210.3v8m-3.5-6 7 4m0-4-7 4M362.39 -19.7v8m-3.5-6 7 4m0-4-7 4M350.73 217.7v8m-3.5-6 7 4m0-4-7 4M350.73 -12.3v8m-3.5-6 7 4m0-4-7 4"/>
+<path class="fall" style="animation-duration:4.55s" d="M77.77 208.02v8m-3.5-6 7 4m0-4-7 4M77.77 -21.98v8m-3.5-6 7 4m0-4-7 4M410.4 224.58v8m-3.5-6 7 4m0-4-7 4M410.4 -5.42v8m-3.5-6 7 4m0-4-7 4"/>
+</g>
+</svg>
+<linearGradient id="drift" x1="0" y1="-46" x2="0" y2="5.5" gradientUnits="userSpaceOnUse"><stop stop-color="#f6f8fa"/><stop offset="1" stop-color="#c6ced7"/></linearGradient>
+<path class="drift" d="M1 5.5C1 -17.6 8 -18.6 20 -23.5l4 -1.6 4 -1.6 4 -1.4 4 -1.3 4 -1.2 4 -0.9 4 -0.8 4 -0.6 4 -0.5 4 -0.3 4 -0.1 4 0 4 0 4 0.1 4 0.2 4 0.2 4 0.3 4 0.4 4 0.5 4 0.6 4 0.7 4 0.8 4 0.8 4 0.8 4 0.8 4 0.8 4 0.7 4 0.8 4 0.8 4 0.8 4 1 4 1 4 1.2 4 1.2 4 1.1 4 1.2 4 1.2 4 1.2 4 1.3 4 1.3 4 1.2 4 1.3 4 1.1 4 0.9 4 0.8 4 0.5 4 0.5 4 0.2 4 0.1 4 0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.2 4 -0.4 4 -0.7 4 -1.3 4 -1.6 4 -1.3 4 -0.8 4 -0.1 4 0.3 4 1 4 1.1 4 0.7 4 0.1 4 -0.4 4 -0.7 4 -1 4 -1.2 4 -1.5 4 -1.7 4 -2 4 -2.2 4 -2.3 4 -2.5 4 -2.4 4 -2.4 4 -2.2 4 -2.1 4 -1.8 4 -1.4 4 -1.2 4 -0.8 4 -0.5 4 -0.3 4 -0.1 4 0 4 0.2 4 0.4 4 0.7 4 0.9 4 1 4 1 4 1.1 4 1.3 4 1.6 4 1.9 4 2.2 4 2.4C432 -17.8 439 -18.6 439 5.5L404 4.1l-16 -0.7 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 1 -16 0.9 -16 0.9 -16 0.5 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.4 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.5 -16 0.4 -16 0.2 -16 0 -16 -0.5 -16 -0.7Z" fill="url(#drift)"/>
+<path class="drift growing" fill="url(#drift)"><animate attributeName="d" begin="5.59s" dur="24s" fill="freeze" values="M1 0C1 0 8 0 20 0l4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0C432 0 439 0 439 0L404 0l-16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0 -16 0Z;M1 3.1C1 -3.4 8 -4.2 20 -4.5l4 -0.1 4 -0.2 4 -0.1 4 -0.3 4 -0.6 4 -0.8 4 -1.1 4 -1.3 4 -1.5 4 -1.3 4 -1 4 -0.5 4 -0.2 4 0 4 0.3 4 0.7 4 1.1 4 1.4 4 1.5 4 1.4 4 1.1 4 0.8 4 0.5 4 0.2 4 0.1 4 0 4 0 4 0 4 0 4 0 4 0.1 4 0 4 0.1 4 0 4 0.1 4 0.1 4 0.2 4 0.1 4 0.1 4 0.1 4 0.2 4 0.1 4 0.1 4 0.1 4 0 4 0.1 4 0 4 0 4 0 4 0 4 -0.1 4 0 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.6 4 -0.1 4 0.5 4 -0.1 4 0 4 0 4 0 4 0 4 0 4 0 4 0.1 4 0 4 0 4 0 4 0 4 0 4 0 4 -0.1 4 0 4 -0.1 4 0 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.1 4 0 4 -0.1 4 0 4 0 4 0 4 0 4 0.1 4 0 4 0.1 4 0.1 4 0.2 4 0.1 4 0.1C432 -3.8 439 -3.1 439 3.1L404 2.3l-16 -0.4 -16 -0.3 -16 -0.1 -16 0 -16 0.2 -16 0.4 -16 0.6 -16 0.5 -16 0.5 -16 0.3 -16 0.1 -16 -0.1 -16 -0.1 -16 -0.2 -16 -0.2 -16 0 -16 0.1 -16 0.2 -16 0.3 -16 0.2 -16 0.1 -16 0 -16 -0.2 -16 -0.5Z;M1 4.3C1 -5.3 8 -5.5 20 -7.1l4 -0.6 4 -0.7 4 -1 4 -1.1 4 -1.4 4 -1.4 4 -1.4 4 -1.4 4 -1.2 4 -0.9 4 -0.6 4 -0.3 4 0 4 0 4 0.3 4 0.4 4 0.8 4 1 4 1.2 4 1.5 4 1.4 4 1.4 4 1.3 4 1.1 4 0.8 4 0.6 4 0.5 4 0.2 4 0.2 4 0.1 4 0.1 4 0.1 4 0.1 4 0 4 0.1 4 0.3 4 0.2 4 0.1 4 0.2 4 0.2 4 0.2 4 0.1 4 0.2 4 0.1 4 0.1 4 0.1 4 0 4 0 4 0 4 0 4 -0.1 4 -0.1 4 -0.1 4 -0.2 4 -0.1 4 -0.1 4 -0.2 4 -0.2 4 -0.8 4 -1.3 4 -0.1 4 1.1 4 0.6 4 0 4 0 4 0 4 0 4 0 4 0.1 4 0 4 0.1 4 0 4 0 4 0 4 0 4 0 4 -0.1 4 -0.1 4 0 4 -0.2 4 -0.1 4 -0.1 4 -0.1 4 -0.2 4 -0.1 4 -0.1 4 -0.2 4 0 4 -0.1 4 -0.1 4 0 4 0 4 0.1 4 0.1 4 0.1 4 0.1 4 0.1 4 -0.2 4 -0.8 4 -0.3C432 -7.1 439 -5.9 439 4.3L404 3.2l-16 -0.5 -16 -0.4 -16 -0.2 -16 0 -16 0.3 -16 0.6 -16 0.8 -16 0.7 -16 0.7 -16 0.4 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.3 -16 -0.2 -16 -0.1 -16 0.2 -16 0.3 -16 0.3 -16 0.4 -16 0.2 -16 -0.1 -16 -0.3 -16 -0.6Z;M1 5.3C1 -7.9 8 -7.3 20 -10.5l4 -1.2 4 -1.2 4 -1.4 4 -1.5 4 -1.5 4 -1.5 4 -1.3 4 -1.2 4 -0.9 4 -0.7 4 -0.4 4 -0.1 4 0 4 0.1 4 0.2 4 0.3 4 0.6 4 0.8 4 1 4 1.3 4 1.3 4 1.4 4 1.5 4 1.4 4 1.2 4 1.1 4 1 4 0.7 4 0.5 4 0.2 4 -0.2 4 -0.4 4 -0.3 4 -0.1 4 0.2 4 0.5 4 0.8 4 0.9 4 0.8 4 0.5 4 0.3 4 0.2 4 0.2 4 0.1 4 0.2 4 0.1 4 0 4 0 4 0 4 -0.1 4 0 4 -0.2 4 -0.1 4 -0.2 4 -0.1 4 -0.2 4 -0.2 4 -0.6 4 -1.4 4 -1.2 4 -0.1 4 0.9 4 1.2 4 0.3 4 0 4 0 4 0 4 0.1 4 0 4 0.1 4 0 4 0 4 0.1 4 0 4 0 4 -0.1 4 0 4 -0.1 4 -0.1 4 -0.2 4 -0.2 4 -0.5 4 -1.2 4 -2.3 4 -2.4 4 -1.2 4 -0.2 4 1 4 2.2 4 2 4 1.1 4 0.3 4 0.1 4 0.1 4 0.1 4 -0.1 4 -0.6 4 -0.9 4 -0.7 4 0C432 -9.8 439 -7.9 439 5.3L404 3.9l-16 -0.6 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 0.9 -16 1 -16 0.7 -16 0.6 -16 0.2 -16 -0.1 -16 -0.3 -16 -0.3 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.4 -16 0.5 -16 0.2 -16 -0.1 -16 -0.4 -16 -0.7Z;M1 5.5C1 -10.1 8 -9.2 20 -13.4l4 -1.4 4 -1.6 4 -1.5 4 -1.6 4 -1.4 4 -1.4 4 -1.2 4 -1 4 -0.7 4 -0.6 4 -0.3 4 -0.1 4 0 4 0.2 4 0.1 4 0.3 4 0.5 4 0.7 4 0.9 4 1 4 1.2 4 1.4 4 1.4 4 1.4 4 1.4 4 1.3 4 1.1 4 0.8 4 0.6 4 0.2 4 0 4 -0.1 4 0.1 4 0.3 4 0.3 4 0.5 4 0.7 4 0.9 4 1 4 0.8 4 0.7 4 0.5 4 0.3 4 0.3 4 0.1 4 0.1 4 0 4 0.1 4 -0.1 4 0 4 -0.1 4 -0.1 4 -0.2 4 -0.2 4 -0.1 4 -0.2 4 -0.4 4 -1 4 -1.6 4 -1 4 -0.1 4 0.7 4 1.4 4 0.7 4 0.2 4 0 4 0 4 0.1 4 0 4 0 4 0.1 4 0 4 0 4 0 4 -0.2 4 -0.3 4 -0.6 4 -1 4 -1.6 4 -2 4 -2.5 4 -2.5 4 -2.4 4 -1.8 4 -1.1 4 -0.6 4 -0.1 4 0.2 4 0.9 4 1.6 4 2.2 4 2.4 4 2.3 4 1.9 4 1.2 4 0.3 4 -0.3 4 -0.6 4 -0.4 4 0.2C432 -11 439 -8.9 439 5.5L404 4.1l-16 -0.7 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 1 -16 0.9 -16 0.9 -16 0.5 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.4 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.5 -16 0.4 -16 0.2 -16 0 -16 -0.5 -16 -0.7Z;M1 5.5C1 -12.1 8 -11.4 20 -16.1l4 -1.6 4 -1.6 4 -1.6 4 -1.5 4 -1.4 4 -1.2 4 -1.1 4 -0.9 4 -0.6 4 -0.4 4 -0.3 4 -0.1 4 0.1 4 0.1 4 0.1 4 0.3 4 0.4 4 0.6 4 0.8 4 0.9 4 1.1 4 1.2 4 1.3 4 1.4 4 1.3 4 1.2 4 1 4 0.8 4 0.6 4 0.4 4 0.3 4 0.4 4 0.5 4 0.5 4 0.6 4 0.6 4 0.7 4 0.9 4 1 4 1.1 4 0.9 4 0.7 4 0.6 4 0.4 4 0.2 4 0.2 4 0 4 0.1 4 -0.1 4 0 4 -0.1 4 -0.1 4 -0.2 4 -0.2 4 -0.1 4 -0.3 4 -0.7 4 -1.2 4 -1.6 4 -0.9 4 -0.1 4 0.6 4 1.3 4 1.1 4 0.4 4 0.1 4 0 4 0 4 0 4 0 4 -0.1 4 -0.2 4 -0.3 4 -0.7 4 -0.9 4 -1.4 4 -1.8 4 -2.1 4 -2.4 4 -2.6 4 -2.4 4 -2.2 4 -1.9 4 -1.3 4 -0.8 4 -0.4 4 -0.2 4 0.2 4 0.5 4 1.1 4 1.6 4 2.1 4 2.2 4 2.1 4 1.7 4 1.2 4 0.8 4 0.5 4 0.7 4 0.7C432 -11.3 439 -10.1 439 5.5L404 4.1l-16 -0.7 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 1 -16 0.9 -16 0.9 -16 0.5 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.4 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.5 -16 0.4 -16 0.2 -16 0 -16 -0.5 -16 -0.7Z;M1 5.5C1 -14.1 8 -13.8 20 -18.8l4 -1.6 4 -1.6 4 -1.6 4 -1.4 4 -1.3 4 -1.1 4 -1 4 -0.7 4 -0.6 4 -0.4 4 -0.2 4 0 4 0 4 0.1 4 0.2 4 0.2 4 0.4 4 0.5 4 0.7 4 0.8 4 1 4 1 4 1.2 4 1.2 4 1.1 4 1.1 4 0.9 4 0.8 4 0.6 4 0.7 4 0.6 4 0.6 4 0.8 4 0.8 4 0.8 4 0.8 4 0.9 4 0.9 4 1.1 4 1.1 4 1 4 1 4 0.8 4 0.5 4 0.5 4 0.2 4 0.2 4 0 4 0 4 0 4 -0.1 4 -0.1 4 -0.2 4 -0.2 4 -0.2 4 -0.4 4 -0.9 4 -1.4 4 -1.5 4 -0.8 4 -0.1 4 0.5 4 1.2 4 1.3 4 0.6 4 0.2 4 0 4 -0.2 4 -0.1 4 -0.4 4 -0.5 4 -0.7 4 -1.1 4 -1.4 4 -1.7 4 -2 4 -2.3 4 -2.5 4 -2.5 4 -2.4 4 -2.2 4 -1.9 4 -1.5 4 -1.1 4 -0.7 4 -0.3 4 -0.1 4 0 4 0.4 4 0.9 4 1.2 4 1.6 4 1.8 4 1.7 4 1.6 4 1.4 4 1.3 4 1.4 4 1.5 4 1.5C432 -12.3 439 -12.5 439 5.5L404 4.1l-16 -0.7 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 1 -16 0.9 -16 0.9 -16 0.5 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.4 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.5 -16 0.4 -16 0.2 -16 0 -16 -0.5 -16 -0.7Z;M1 5.5C1 -15.9 8 -16.2 20 -21.2l4 -1.7 4 -1.6 4 -1.4 4 -1.4 4 -1.2 4 -1.1 4 -0.8 4 -0.7 4 -0.5 4 -0.3 4 -0.2 4 -0.1 4 0.1 4 0.1 4 0.2 4 0.2 4 0.3 4 0.5 4 0.6 4 0.7 4 0.8 4 1 4 0.9 4 1 4 1 4 0.9 4 0.8 4 0.8 4 0.7 4 0.8 4 0.8 4 0.9 4 1 4 1 4 1 4 1 4 1 4 1.1 4 1.1 4 1.2 4 1.2 4 1.1 4 0.9 4 0.8 4 0.6 4 0.4 4 0.3 4 0.1 4 0.1 4 -0.1 4 0 4 -0.1 4 -0.2 4 -0.2 4 -0.3 4 -0.5 4 -1.1 4 -1.6 4 -1.4 4 -0.7 4 -0.2 4 0.5 4 1.1 4 1.3 4 0.7 4 0.2 4 -0.2 4 -0.4 4 -0.5 4 -0.8 4 -1 4 -1.3 4 -1.6 4 -1.9 4 -2.2 4 -2.3 4 -2.5 4 -2.5 4 -2.4 4 -2.2 4 -1.9 4 -1.7 4 -1.3 4 -0.9 4 -0.6 4 -0.3 4 -0.1 4 0 4 0.3 4 0.6 4 1 4 1.2 4 1.3 4 1.4 4 1.3 4 1.4 4 1.6 4 1.7 4 2 4 2C432 -14.7 439 -15.5 439 5.5L404 4.1l-16 -0.7 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 1 -16 0.9 -16 0.9 -16 0.5 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.4 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.5 -16 0.4 -16 0.2 -16 0 -16 -0.5 -16 -0.7Z;M1 5.5C1 -17.6 8 -18.6 20 -23.5l4 -1.6 4 -1.6 4 -1.4 4 -1.3 4 -1.2 4 -0.9 4 -0.8 4 -0.6 4 -0.5 4 -0.3 4 -0.1 4 0 4 0 4 0.1 4 0.2 4 0.2 4 0.3 4 0.4 4 0.5 4 0.6 4 0.7 4 0.8 4 0.8 4 0.8 4 0.8 4 0.8 4 0.7 4 0.8 4 0.8 4 0.8 4 1 4 1 4 1.2 4 1.2 4 1.1 4 1.2 4 1.2 4 1.2 4 1.3 4 1.3 4 1.2 4 1.3 4 1.1 4 0.9 4 0.8 4 0.5 4 0.5 4 0.2 4 0.1 4 0.1 4 -0.1 4 -0.1 4 -0.1 4 -0.2 4 -0.4 4 -0.7 4 -1.3 4 -1.6 4 -1.3 4 -0.8 4 -0.1 4 0.3 4 1 4 1.1 4 0.7 4 0.1 4 -0.4 4 -0.7 4 -1 4 -1.2 4 -1.5 4 -1.7 4 -2 4 -2.2 4 -2.3 4 -2.5 4 -2.4 4 -2.4 4 -2.2 4 -2.1 4 -1.8 4 -1.4 4 -1.2 4 -0.8 4 -0.5 4 -0.3 4 -0.1 4 0 4 0.2 4 0.4 4 0.7 4 0.9 4 1 4 1 4 1.1 4 1.3 4 1.6 4 1.9 4 2.2 4 2.4C432 -17.8 439 -18.6 439 5.5L404 4.1l-16 -0.7 -16 -0.5 -16 -0.3 -16 0.1 -16 0.4 -16 0.7 -16 1 -16 0.9 -16 0.9 -16 0.5 -16 0.2 -16 -0.1 -16 -0.2 -16 -0.4 -16 -0.3 -16 0 -16 0.1 -16 0.4 -16 0.5 -16 0.4 -16 0.2 -16 0 -16 -0.5 -16 -0.7Z"/></path>
+</svg>
